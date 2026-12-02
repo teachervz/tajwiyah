@@ -604,6 +604,26 @@ body.idle #hint{opacity:0}
 .tm-pledge{font-size:27px}
 .tm-pledge b{background:#fff;color:var(--amber);border-radius:12px;padding:0 10px;margin-inline-start:6px}
 
+/* ===== بطاقة ستيم قبل النشاط ===== */
+.sti{position:absolute;inset:0;z-index:30;background:rgba(30,15,5,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;animation:inFade .3s both}
+.sti[hidden]{display:none}
+.sti-card{width:1500px;background:#FFFDF7;border-radius:36px;border:6px solid #F3DCB9;box-shadow:0 30px 70px rgba(0,0,0,.4);padding:30px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;animation:inZoom .45s cubic-bezier(.2,.8,.2,1) both}
+.sti-card h3{margin:0;font-family:var(--head);font-size:46px;color:var(--deep)}
+.sti-sub{font-size:26px;font-weight:600;color:var(--muted)}
+.sti-row{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;width:100%}
+.sti-l{border-radius:26px;padding:16px 14px;text-align:center;background:#EEE;color:#9CA3AF;min-height:300px;display:flex;flex-direction:column;align-items:center;gap:6px;filter:grayscale(1);opacity:.55}
+.sti-l.on{background:var(--c);color:#fff;filter:none;opacity:1;box-shadow:0 14px 26px rgba(0,0,0,.2);animation:pop .5s both}
+.sti-l.on:nth-child(2){animation-delay:.1s}.sti-l.on:nth-child(3){animation-delay:.2s}.sti-l.on:nth-child(4){animation-delay:.3s}.sti-l.on:nth-child(5){animation-delay:.4s}
+.sti-big{font-family:'Segoe UI',system-ui,sans-serif;font-size:90px;font-weight:900;line-height:1;direction:ltr}
+.sti-l b{font-family:var(--head);font-size:30px}
+.sti-l p{margin:4px 0 0;font-size:24px;font-weight:600;line-height:1.5}
+.sti-go{font-size:34px}
+.sti-strip{display:flex;gap:4px;border:3px solid #F3DCB9;background:#fff;border-radius:999px;padding:4px 8px;cursor:pointer;direction:ltr;margin-inline-start:6px}
+.sti-strip i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:'Segoe UI',system-ui,sans-serif;font-weight:900;font-size:22px;background:#EEE;color:#BBB}
+.sti-strip i.on{background:var(--c);color:#fff}
+.sti-strip:hover{transform:translateY(-2px)}
+.sti-strip.float-strip{position:absolute;top:120px;left:24px;z-index:25}
+
 /* ===== جزيرة الكنز ===== */
 .slide.treasure-slide{padding:0}
 .tr{position:absolute;inset:0;overflow:hidden;font-family:var(--head)}
@@ -869,7 +889,7 @@ const SLIDES = [
     notes:'اضغطي «▶ شغّلي» لتمرّ المراحل تلقائيًا، أو اضغطي أي مرحلة. اسألي قبل المرحلة الثانية: «ماذا يحدث للماء في البرد الشديد؟».' },
 
   /* 10) تجربة افتراضية 1: علبة السكر */
-  { type:'sugarlab', anim:'zoom', stage:'تجربة افتراضية', strategy:'🧪 التعلّم بالتجربة',
+  { type:'sugarlab', steam:{S:'الاصطدام يفتّت السكر كما تتفتّت الصخور (تجوية).', T:'نجرّب بعلبة افتراضية ثلاثية الأبعاد ونرجّها.', M:'نعدّ القطع ونقيس أكبر قطعة ونسجّلها في جدول.'}, anim:'zoom', stage:'تجربة افتراضية', strategy:'🧪 التعلّم بالتجربة',
     title:'تجربة: <span class="hl">علبة مكعبات السكر</span> 🧪',
     hyp:['ستبقى كما هي','ستتفتّت إلى قطع أصغر','ستذوب وتختفي'],
     answer:1,
@@ -877,7 +897,7 @@ const SLIDES = [
     notes:'1) تختار الطالبات توقّعهن (الفرضية). 2) اضغطي «رُجّي 5 ثوانٍ» فتهتزّ العلبة فوق وتحت، ثم اضغطي «سجّلي» بعد كل رجّة لإضافة صف في الجدول (ربط بالرياضيات). 3) قارني عدد القطع وحجم أكبر قطعة. التجربة الحقيقية: ضعي مكعبات سكر في علبة مغلقة ورجّيها دقيقة.' },
 
   /* 10.5) تجربة افتراضية 2: الطباشير والحمض (تجوية كيميائية) */
-  { type:'chalklab', anim:'zoom', stage:'تجربة افتراضية', strategy:'🔬 S علوم + 💻 T تقنية + 📏 M رياضيات',
+  { type:'chalklab', steam:{S:'الحمض يغيّر مادة الطباشير (تجوية كيميائية).', T:'تصوير متسارع، والحاسب يرسم البيانات تلقائيًا.', M:'نقرأ الرسم البياني ونحسب: كم سنتيمترًا تآكلت؟'}, anim:'zoom', stage:'تجربة افتراضية', strategy:'🔬 S علوم + 💻 T تقنية + 📏 M رياضيات',
     title:'تجربة: <span class="hl">الطباشير في الخل</span> (تجوية كيميائية) 🧪',
     /* rate: كم سنتيمترًا تفقد الطباشير في الساعة (محاكاة تقريبية) */
     cups:[
@@ -925,7 +945,7 @@ const SLIDES = [
     notes:'التعريف ونصّ البطاقات من الكتاب ص 147 («فالترسيب عملية تجميع لفتات الصخور في أماكن مختلفة»). اكشفي الفراغين، ثم اضغطي الصورتين. اسألي: «ما العملية التي تحدث قبل الترسيب؟» (التعرية). الصورتان من الكتاب.' },
 
   /* 12.6) نشاط الكتاب: ترسيب المواد (تجربة افتراضية) */
-  { type:'settle', anim:'zoom', stage:'نشاط الكتاب: تجربة افتراضية', strategy:'🔬 أعمل نموذجًا',
+  { type:'settle', steam:{S:'نكتشف أن المواد الأثقل تترسّب أولًا.', T:'نموذج رقمي لنشاط الكتاب نرجّه ونراقبه.', A:'نرسم الطبقات قبل الرجّ وبعده بألوانها.', M:'نقارن ترتيب الطبقات وسُمكها.'}, anim:'zoom', stage:'نشاط الكتاب: تجربة افتراضية', strategy:'🔬 أعمل نموذجًا',
     title:'نشاط: <span class="hl">ترسيب المواد</span> 🫙',
     steps:[
       '<b>أعمل نموذجًا.</b> أضع كوبًا من كلٍّ من الرمل والطين والحصى في وعاء، وأملأ الوعاء بالماء ثم أغلقه جيدًا.',
@@ -937,7 +957,7 @@ const SLIDES = [
     notes:'هذا نشاط «ترسيب المواد» من الكتاب ص 147. لاحظي: قبل الرجّ الطبقات بترتيب صورة الكتاب (الرمل ثم الطين ثم الحصى)، وبعد الرجّ والترسيب يتغيّر الترتيب حسب الثقل. اطلبي من الطالبات رسم الطبقات قبل وبعد. التجربة الحقيقية سهلة التنفيذ في الفصل بوعاء شفاف.' },
 
   /* 13) التصنيف */
-  { type:'sort', anim:'slide', stage:'الممارسة الموجّهة', strategy:'🧩 صنّفي وتذكّري',
+  { type:'sort', steam:{S:'نميّز التجوية (تفتيت) من التعرية (نقل).', T:'لعبة تصنيف رقمية تعطينا تغذية راجعة فورية.'}, anim:'slide', stage:'الممارسة الموجّهة', strategy:'🧩 صنّفي وتذكّري',
     title:'تجوية 🔨 أم تعرية 🚚؟',
     concepts:[
       {i:'🔨', t:'التجوية', d:'تفتيت الصخور وهي في مكانها.'},
@@ -976,7 +996,7 @@ const SLIDES = [
     notes:'اكشفي الحروف بالترتيب. ثم اقرئي خطوات «التصميم الهندسي» لأن الطالبات سيستخدمنها في التحدي التالي.' },
 
   /* 15) تجربة افتراضية 2 + تحدّي المهندسة */
-  { type:'erosionlab', anim:'zoom', stage:'تجربة افتراضية + تحدّي ستيم', strategy:'🏗️ E هندسة + 📏 M رياضيات',
+  { type:'erosionlab', steam:{S:'الماء وميل التلّ يزيدان انجراف التربة.', T:'محاكاة رقمية للمطر والتربة.', E:'نصمّم حماية لبيت الجدّة، ونختبرها ونحسّنها.', M:'نحسب نسبة الانجراف، ونلتزم بميزانية 8 ريالات.'}, anim:'zoom', stage:'تجربة افتراضية + تحدّي ستيم', strategy:'🏗️ E هندسة + 📏 M رياضيات',
     title:'تحدّي المهندسة: احمي <span class="hl">بيت الجدّة</span> من الانجراف 🏠',
     budget:8,
     prots:[
@@ -1021,7 +1041,7 @@ const SLIDES = [
     ] },
 
   /* 19) تحدّي الدقيقة */
-  { type:'challenge', anim:'zoom', stage:'التقويم التكويني', strategy:'⏱️ تحدّي الدقيقة',
+  { type:'challenge', steam:{S:'نفرّق بين التجوية والتعرية بسرعة.', T:'مؤقّت رقمي ونقاط تُحسب تلقائيًا.', M:'نعدّ النقاط في 60 ثانية.'}, anim:'zoom', stage:'التقويم التكويني', strategy:'⏱️ تحدّي الدقيقة',
     title:'تحدّي الدقيقة: تجوية 🔨 أم تعرية 🚚؟',
     seconds:60, labels:['🔨 تجوية','🚚 تعرية'],
     items:[
@@ -1048,7 +1068,7 @@ const SLIDES = [
      الإحداثيات بمقاس صورة التصميم (2576×1438):
      spot = مربع اللافتة القابل للضغط [يسار، أعلى، يمين، أسفل] ، feet = مكان وقوف القرصانة ، via = نقاط في الطريق
      a = رقم الإجابة الصحيحة (0 = الخيار الأول) */
-  { type:'treasure', anim:'zoom', cls:'treasure-slide',
+  { type:'treasure', steam:{S:'نراجع التجوية والتعرية والترسيب.', T:'لعبة رقمية بأصوات وخريطة تفاعلية.', A:'رسومات الجزيرة والقرصانة.', M:'نجمع العملات ونحسب نسبة الإجابات الصحيحة.'}, anim:'zoom', cls:'treasure-slide',
     W:2576, H:1438, voice:'treasure/voice/', start:'treasure/start.jpg', map:'treasure/map.jpg',
     ui:{ start:[920,810,1665,1100], how:[190,905,685,1070], scroll:[1710,1165,2040,1420], sounds:[1035,1180,1525,1345], music:[2020,1035,2355,1200], parrot:[2350,470,2545,775] },
     hud:[62,40], go:[2105,1240,2500,1395], chest:[2270,50,2500,290], chestFeet:[2210,335], chestVia:[[2050,430]], startFeet:[330,1330],
@@ -1278,6 +1298,23 @@ const WIND_SCENE={
     return api;}
 };
 
+/* 🛠️ بطاقة ستيم قبل كل نشاط: الحروف المستخدمة تُضاء */
+const STEAM_L=[{L:'S',t:'علوم',i:'🔬',c:'#0284C7'},{L:'T',t:'تقنية',i:'💻',c:'#7C3AED'},{L:'E',t:'هندسة',i:'🏗️',c:'#C2410C'},{L:'A',t:'فنون',i:'🎨',c:'#DB2777'},{L:'M',t:'رياضيات',i:'📏',c:'#15803D'}];
+function steamIntro(el,s,ctx){
+  const box=document.createElement('div');box.className='sti';box.hidden=true;
+  box.innerHTML=`<div class="sti-card"><h3>🛠️ قبل أن نبدأ: ماذا سنفعل في هذا النشاط؟</h3><div class="sti-sub">منهجية ستيم <b dir="ltr">STEAM</b> — الحروف المضيئة هي ما سنستخدمه الآن</div>
+    <div class="sti-row">${STEAM_L.map(l=>{const d=s.steam[l.L];return `<div class="sti-l${d?' on':''}" style="--c:${l.c}"><div class="sti-big">${l.L}</div><b>${l.i} ${l.t}</b><p>${d||'—'}</p></div>`;}).join('')}</div>
+    <button class="btn amber sti-go">▶ لنبدأ النشاط</button></div>`;
+  el.appendChild(box);
+  const strip=document.createElement('button');strip.className='sti-strip';strip.title='منهجية ستيم في هذا النشاط';
+  strip.innerHTML=STEAM_L.map(l=>`<i class="${s.steam[l.L]?'on':''}" style="--c:${l.c}">${l.L}</i>`).join('');
+  const h=$('.s-head',el);if(h)h.appendChild(strip);else{strip.classList.add('float-strip');el.appendChild(strip);}
+  const show=()=>{box.hidden=false;const c=$('.sti-card',box);c.style.animation='none';c.offsetWidth;c.style.animation='';Sound.pop();};
+  $('.sti-go',box).onclick=()=>{box.hidden=true;Sound.success();};
+  box.onclick=e=>{if(e.target===box){box.hidden=true;}};
+  strip.onclick=e=>{e.stopPropagation();show();};
+  ctx.showSteam=show;ctx.onLeave.push(()=>{box.hidden=true;});
+}
 /* ===== قوالب الشرائح ===== */
 const T={
 
@@ -2022,6 +2059,7 @@ const Deck={els:[],ctx:[],cur:-1,
       $$('.st',el).forEach((x,k)=>x.style.setProperty('--d',k));root.appendChild(el);
       $$('.peek',el).forEach(p=>{p.tabIndex=0;const f=()=>{p.classList.toggle('open');Sound.pop();};p.addEventListener('click',f);p.addEventListener('keydown',e=>{if(e.key==='Enter')f();});});
       try{t.init&&t.init(el,s,ctx);}catch(e){console.error(e);}
+      if(s.steam)try{steamIntro(el,s,ctx);}catch(e){console.error(e);}
       this.els.push(el);this.ctx.push(ctx);});
     const start=parseInt(location.hash.slice(1),10);this.go(isNaN(start)?0:start-1);},
   go(n){n=Math.max(0,Math.min(this.els.length-1,n));if(n===this.cur)return;
@@ -2030,6 +2068,7 @@ const Deck={els:[],ctx:[],cur:-1,
     if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
     nu.classList.remove('leaving');nu.classList.add('active','enter-'+nu.dataset.anim,fwd?'fwd':'back');this.cur=n;
     $('#counter').textContent=`${n+1} / ${this.els.length}`;$('#progress').style.width=((n+1)/this.els.length*100)+'%';
+    if(this.ctx[n].showSteam)setTimeout(()=>{if(this.cur===n)this.ctx[n].showSteam();},700);
     const lv=$('#lessonValue');if(LESSON.value){$('span',lv).textContent=LESSON.value;lv.hidden=SLIDES[n].type==='treasure';}
     try{history.replaceState(null,'','#'+(n+1));}catch(e){}
     $('#btnPrev').disabled=n===0;$('#btnNext').disabled=n===this.els.length-1;
