@@ -626,6 +626,10 @@ body.idle #hint{opacity:0}
 .sti-strip:hover{transform:translateY(-2px)}
 .sti-strip.float-strip{position:absolute;top:120px;left:24px;z-index:25}
 
+.pair.pv{cursor:pointer}
+@keyframes pulseBtn{50%{transform:scale(1.07)}}
+.pv-badge{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:4px 14px;font-size:20px;font-weight:700;animation:pulseBtn 1.6s ease-in-out infinite}
+.pv-again{margin-top:8px;font-family:inherit;font-size:20px;font-weight:700;border:3px solid var(--c);background:#fff;color:var(--c);border-radius:999px;padding:4px 14px;cursor:pointer}
 /* ===== جزيرة الكنز ===== */
 .slide.treasure-slide{padding:0}
 .tr{position:absolute;inset:0;overflow:hidden;font-family:var(--head)}
@@ -1310,6 +1314,26 @@ function steamIntro(el,s,ctx){
   strip.onclick=e=>{e.stopPropagation();show();};
   ctx.showSteam=show;ctx.onLeave.push(()=>{box.hidden=true;});
 }
+/* 🔍 بطاقة تكبر من مكانها إلى وسط الشريحة وفيها فيديو وشرح أوسع */
+const bigCardHTML=`<div class="fc-wrap" hidden><div class="fc-card"><div class="fc-head"><h3></h3><button class="fc-x" aria-label="إغلاق">✕</button></div><div class="fc-vid"><video playsinline controls preload="metadata"></video></div><p></p></div></div>`;
+function bigCard(el,ctx){
+  const wrap=$('.fc-wrap',el),card=$('.fc-card',wrap),vid=$('video',wrap);let from=null,busy=false;
+  const fromRect=f=>{const a=f.getBoundingClientRect(),b=card.getBoundingClientRect(),k=b.width/card.offsetWidth;
+    return `translate(${(a.left+a.width/2-(b.left+b.width/2))/k}px,${(a.top+a.height/2-(b.top+b.height/2))/k}px) scale(${a.width/b.width},${a.height/b.height})`;};
+  const open=(f,o)=>{if(busy)return;busy=true;from=f;card.style.setProperty('--c',o.c);$('h3',card).textContent=o.title;$('p',card).textContent=o.text;
+    if(vid.getAttribute('src')!==o.video)vid.src=o.video;
+    card.style.transition='none';wrap.hidden=false;card.style.transform=fromRect(f);card.style.opacity=.6;card.offsetWidth;
+    card.style.transition='';wrap.classList.add('on');card.style.transform='none';card.style.opacity=1;Sound.success();
+    setTimeout(()=>{busy=false;try{vid.currentTime=0}catch(e){}vid.play().catch(()=>{});},560);};
+  const close=()=>{if(busy||wrap.hidden)return;busy=true;vid.pause();wrap.classList.remove('on');
+    if(from){card.style.transform=fromRect(from);card.style.opacity=.4;}Sound.pop();
+    setTimeout(()=>{wrap.hidden=true;card.style.transform='';busy=false;},560);};
+  $('.fc-x',wrap).onclick=e=>{e.stopPropagation();close();};wrap.onclick=e=>{if(e.target===wrap)close();};
+  const prevKeys=ctx.keys;ctx.keys=k=>{if(k==='Escape'&&!wrap.hidden){close();return true;}return prevKeys?prevKeys(k):undefined;};
+  ctx.onLeave.push(()=>{vid.pause();wrap.hidden=true;wrap.classList.remove('on');busy=false;});
+  return {open,close};
+}
+
 /* ===== قوالب الشرائح ===== */
 const T={
 
