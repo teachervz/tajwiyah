@@ -925,7 +925,8 @@ const SLIDES = [
     pairs:[
       {img:'book/river.jpg',     i:'🌊', t:'المياه الجارية', c:'#0284C7', a:'تنتقل الصخور بفعل المياه الجارية.'},
       {img:'book/dunes.jpg',     i:'🌬️', t:'الرياح', c:'#A16207', a:'تنقل الرياح الحبيبات الصغيرة من الرمل أو الصخر.'},
-      {img:'book/e-gravity.jpg', i:'⬇️', t:'الجاذبية', c:'#7C2D12', a:'سقطت هذه الصخور إلى الأسفل بفعل قوة الجاذبية.'},
+      {img:'book/e-gravity.jpg', i:'⬇️', t:'الجاذبية', c:'#7C2D12', a:'سقطت هذه الصخور إلى الأسفل بفعل قوة الجاذبية.',
+       video:'videos/gravity.mp4', more:'الجاذبية قوة تسحب الأشياء نحو الأرض. عندما تتفتّت الصخور على الجبال والمنحدرات، تسحبها الجاذبية فتتدحرج وتنزلق إلى الأسفل، فتنتقل من مكانها إلى مكان آخر.. وهذه تعرية!'},
       {i:'🌊', t:'الأمواج البحرية', c:'#0E7490', a:'تحمل الأمواج فتات الصخور وتنقله إلى أماكن أخرى.'}
     ],
     note:'📥 وأين يذهب الفتات؟ يستقرّ في مكان جديد، وهذا اسمه <b>الترسيب</b>.',
@@ -1447,10 +1448,16 @@ const T={
     html:s=>`${head(s)}<div class="s-body">
       <div class="def st">${s.parts.map(p=>typeof p==='string'?p:`<button class="blank" data-w="${p.w}">؟</button>`).join(' ')}</div>
       <div class="pairs" style="grid-template-columns:repeat(${s.pairs.length},1fr)">${s.pairs.map(p=>{const ph=s.pairs.some(x=>x.img);
-        return `<div class="pair peek st${ph?' ph':''}" style="--c:${p.c}">${ph?(p.img?`<div class="pvis"><img src="${p.img}" alt="${p.a}"><span class="book">📗 من كتابي</span></div>`:`<div class="pvis noimg">${p.i}</div>`):`<div class="ic">${p.i}</div>`}
-          <div class="ptx"><div class="t1">${ph?p.i+' ':''}${p.t}</div><div class="peek-q">👆 اضغطي للكشف</div><div class="peek-a">${p.a}</div></div></div>`;}).join('')}</div>
-      ${s.note?`<div class="note st">${s.note}</div>`:''}</div>`,
-    init:el=>$$('.blank',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.textContent=b.dataset.w;b.classList.add('on');Sound.pop();if(!$$('.blank:not(.on)',el).length)celebrate();})
+        return `<div class="pair peek st${ph?' ph':''}${p.video?' pv':''}" style="--c:${p.c}">${ph?(p.img?`<div class="pvis"><img src="${p.img}" alt="${p.a}"><span class="book">📗 من كتابي</span>${p.video?'<span class="pv-badge">🎬 فيديو</span>':''}</div>`:`<div class="pvis noimg">${p.i}</div>`):`<div class="ic">${p.i}</div>`}
+          <div class="ptx"><div class="t1">${ph?p.i+' ':''}${p.t}</div><div class="peek-q">${p.video?'🎬 اضغطي للمشاهدة':'👆 اضغطي للكشف'}</div><div class="peek-a">${p.a}${p.video?'<br><button class="pv-again">🎬 شاهدي الفيديو</button>':''}</div></div></div>`;}).join('')}</div>
+      ${s.note?`<div class="note st">${s.note}</div>`:''}</div>
+      ${s.pairs.some(p=>p.video)?bigCardHTML:''}`,
+    init:(el,s,ctx)=>{$$('.blank',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.textContent=b.dataset.w;b.classList.add('on');Sound.pop();if(!$$('.blank:not(.on)',el).length)celebrate();});
+      if(!s.pairs.some(p=>p.video))return;const big=bigCard(el,ctx);
+      $$('.pair',el).forEach((d,i)=>{const p=s.pairs[i];if(!p.video)return;
+        const open=()=>big.open(d,{c:p.c,title:`${p.i} ${p.t}`,video:p.video,text:p.more||p.a});
+        d.addEventListener('click',()=>{if(d.classList.contains('open'))setTimeout(open,350);});
+        $('.pv-again',d).onclick=e=>{e.stopPropagation();open();};});}
   },
 
   flips:{
