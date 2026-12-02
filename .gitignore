@@ -5,3 +5,4 @@
 videos/*.MOV
 # مقاطع مستخرجة من العرض وغير مستخدمة في الصفحة
 videos/video*-slide*.mp4
+videos/erosion-video*.mp4
