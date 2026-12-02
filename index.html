@@ -363,6 +363,8 @@ body.idle #hint{opacity:0}
 .sl h3{font-family:var(--head);font-size:36px;margin:6px 0 4px}
 .sl .ic{font-size:54px}
 .sl .peek-q{font-size:23px;opacity:.9;margin:auto 0}
+.sl.off{background:#E5E7EB;color:#9CA3AF;cursor:default;box-shadow:none;filter:grayscale(1)}
+.sl.off .peek-q{font-size:22px;font-weight:700}
 .sl .peek-a{font-size:25px;line-height:1.55;font-weight:600;background:rgba(255,255,255,.2);border-radius:18px;padding:12px;margin-top:10px}
 .edp{display:flex;align-items:center;gap:10px;margin-top:26px;justify-content:center;flex-wrap:wrap}
 .edp div{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:10px 20px;font-size:27px;font-weight:700}
@@ -957,7 +959,7 @@ const SLIDES = [
     notes:'هذا نشاط «ترسيب المواد» من الكتاب ص 147. لاحظي: قبل الرجّ الطبقات بترتيب صورة الكتاب (الرمل ثم الطين ثم الحصى)، وبعد الرجّ والترسيب يتغيّر الترتيب حسب الثقل. اطلبي من الطالبات رسم الطبقات قبل وبعد. التجربة الحقيقية سهلة التنفيذ في الفصل بوعاء شفاف.' },
 
   /* 13) التصنيف */
-  { type:'sort', steam:{S:'نميّز التجوية (تفتيت) من التعرية (نقل).', T:'لعبة تصنيف رقمية تعطينا تغذية راجعة فورية.'}, anim:'slide', stage:'الممارسة الموجّهة', strategy:'🧩 صنّفي وتذكّري',
+  { type:'sort', steamName:'تجوية أم تعرية؟', steam:{S:'نميّز التجوية (تفتيت) من التعرية (نقل).', T:'لعبة تصنيف رقمية تعطينا تغذية راجعة فورية.'}, anim:'slide', stage:'الممارسة الموجّهة', strategy:'🧩 صنّفي وتذكّري',
     title:'تجوية 🔨 أم تعرية 🚚؟',
     concepts:[
       {i:'🔨', t:'التجوية', d:'تفتيت الصخور وهي في مكانها.'},
@@ -1041,7 +1043,7 @@ const SLIDES = [
     ] },
 
   /* 19) تحدّي الدقيقة */
-  { type:'challenge', steam:{S:'نفرّق بين التجوية والتعرية بسرعة.', T:'مؤقّت رقمي ونقاط تُحسب تلقائيًا.', M:'نعدّ النقاط في 60 ثانية.'}, anim:'zoom', stage:'التقويم التكويني', strategy:'⏱️ تحدّي الدقيقة',
+  { type:'challenge', steamName:'تحدّي الدقيقة', steam:{S:'نفرّق بين التجوية والتعرية بسرعة.', T:'مؤقّت رقمي ونقاط تُحسب تلقائيًا.', M:'نعدّ النقاط في 60 ثانية.'}, anim:'zoom', stage:'التقويم التكويني', strategy:'⏱️ تحدّي الدقيقة',
     title:'تحدّي الدقيقة: تجوية 🔨 أم تعرية 🚚؟',
     seconds:60, labels:['🔨 تجوية','🚚 تعرية'],
     items:[
@@ -1754,7 +1756,7 @@ const T={
   },
 
   steam:{
-    html:s=>`${head(s)}<div class="s-body"><div class="steam">${s.letters.map(l=>`<div class="sl peek st" style="--c:${l.c}"><div class="L">${l.L}</div><h3>${l.t}</h3><div class="ic">${l.i}</div><div class="peek-q">👆 كيف في درسنا؟</div><div class="peek-a">${l.a}</div></div>`).join('')}</div>
+    html:s=>`${head(s)}<div class="s-body"><div class="steam">${s.letters.map(l=>l.a?`<div class="sl peek st" style="--c:${l.c}"><div class="L">${l.L}</div><h3>${l.t}</h3><div class="ic">${l.i}</div><div class="peek-q">👆 ${s.auto?'ماذا سنفعل؟':'كيف في درسنا؟'}</div><div class="peek-a">${l.a}</div></div>`:`<div class="sl off st" style="--c:${l.c}"><div class="L">${l.L}</div><h3>${l.t}</h3><div class="ic">${l.i}</div><div class="peek-q">لا نستخدمه في هذا النشاط</div></div>`).join('')}</div>
       <div class="edp st"><div class="lbl">🏗️ خطوات التصميم الهندسي:</div>${s.edp.map((x,i)=>`${i?'<div class="ar">⬅</div>':''}<div>${['❓','💭','📝','🔧','✨'][i]} ${x}</div>`).join('')}</div></div>`
   },
 
@@ -2049,6 +2051,16 @@ const T={
   }
 };
 
+/* 🛠️ شريحة «بعيون ستيم» تُضاف تلقائيًا قبل كل نشاط فيه steam:{...}
+   (الحروف المستخدمة في النشاط تُضاء، والباقي رمادي) */
+(()=>{const edp=(SLIDES.find(x=>x.type==='steam')||{}).edp||['اسألي','تخيّلي','خطّطي','نفّذي واختبري','حسّني'];
+  for(let i=SLIDES.length-1;i>=0;i--){const s=SLIDES[i];if(!s.steam||(i>0&&SLIDES[i-1].type==='steam'))continue;
+    const name=s.steamName||(s.title||'').replace(/<[^>]+>/g,'').replace(/^[^:]*:\s*/,'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/\s+/g,' ').trim()||'جزيرة الكنز';
+    SLIDES.splice(i,0,{type:'steam',anim:'zoom',auto:true,stage:'منهجية ستيم STEAM',strategy:'🛠️ قبل النشاط',
+      title:`قبل نشاط <span class="hl">«${name}»</span>: ماذا سنفعل؟ 🛠️ <small class="muted" style="font-size:28px">(اضغطي الحرف)</small>`,
+      letters:STEAM_L.map(l=>({...l,a:s.steam[l.L]||null})),edp,
+      notes:'اقرئي مع الطالبات الحروف المضيئة: ماذا سنستخدم من العلوم والتقنية والهندسة والفنون والرياضيات في النشاط القادم. الحروف الرمادية لا نستخدمها في هذا النشاط.'});}})();
+
 /* ===== التنقّل ===== */
 const Deck={els:[],ctx:[],cur:-1,
   build(){const root=$('#slides');
@@ -2059,7 +2071,6 @@ const Deck={els:[],ctx:[],cur:-1,
       $$('.st',el).forEach((x,k)=>x.style.setProperty('--d',k));root.appendChild(el);
       $$('.peek',el).forEach(p=>{p.tabIndex=0;const f=()=>{p.classList.toggle('open');Sound.pop();};p.addEventListener('click',f);p.addEventListener('keydown',e=>{if(e.key==='Enter')f();});});
       try{t.init&&t.init(el,s,ctx);}catch(e){console.error(e);}
-      if(s.steam)try{steamIntro(el,s,ctx);}catch(e){console.error(e);}
       this.els.push(el);this.ctx.push(ctx);});
     const start=parseInt(location.hash.slice(1),10);this.go(isNaN(start)?0:start-1);},
   go(n){n=Math.max(0,Math.min(this.els.length-1,n));if(n===this.cur)return;
@@ -2068,7 +2079,6 @@ const Deck={els:[],ctx:[],cur:-1,
     if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
     nu.classList.remove('leaving');nu.classList.add('active','enter-'+nu.dataset.anim,fwd?'fwd':'back');this.cur=n;
     $('#counter').textContent=`${n+1} / ${this.els.length}`;$('#progress').style.width=((n+1)/this.els.length*100)+'%';
-    if(this.ctx[n].showSteam)setTimeout(()=>{if(this.cur===n)this.ctx[n].showSteam();},700);
     const lv=$('#lessonValue');if(LESSON.value){$('span',lv).textContent=LESSON.value;lv.hidden=SLIDES[n].type==='treasure';}
     try{history.replaceState(null,'','#'+(n+1));}catch(e){}
     $('#btnPrev').disabled=n===0;$('#btnNext').disabled=n===this.els.length-1;
