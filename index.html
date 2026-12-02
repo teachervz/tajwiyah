@@ -350,6 +350,50 @@ body.idle #hint{opacity:0}
 .kcard .where{font-size:21px;font-weight:700;color:var(--muted);margin-bottom:8px}
 .kcard p{margin:0 0 8px;font-size:24px;font-weight:600;line-height:1.55}
 .kcard .who{margin-top:auto;font-size:22px;font-weight:700;background:var(--p5);border-radius:14px;padding:6px 12px}
+.kcard.kph{padding:0 0 14px;overflow:hidden}
+.kcard .kimg{width:100%;height:250px;margin-bottom:8px;overflow:hidden}
+.kcard .kimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.kcard:hover .kimg img{transform:scale(1.06)}
+.kcard.kph h3,.kcard.kph .where,.kcard.kph p,.kcard.kph .who{margin-inline:18px}
+/* ===== معرض الصور (شريحة الوطن) ===== */
+.gal{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;height:650px}
+.gal-main{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+.gal-spot{position:absolute;top:-70px;left:10%;right:10%;height:240px;background:radial-gradient(ellipse at 50% 0,rgba(255,236,170,.75),transparent 70%);pointer-events:none;z-index:1}
+.gal-frame{position:relative;width:100%;height:100%;padding:18px;background:#FFFDF7;border:22px solid transparent;overflow:hidden;
+  border-image:linear-gradient(135deg,#8B5A2B,#E9C46A 25%,#8B5A2B 50%,#F4D58D 75%,#6B4226) 1;box-shadow:0 26px 50px rgba(60,30,10,.45),inset 0 0 0 3px #E7D7B8}
+.gal-img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:opacity .28s}
+.gal-img.kb.in{animation:kenburns 9s ease-out both}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+.gal-cnt{position:absolute;top:30px;left:30px;background:rgba(59,31,14,.82);color:#FDE68A;font-family:var(--head);font-size:24px;font-weight:800;border-radius:999px;padding:4px 16px}
+.gal-nav{position:absolute;top:50%;translate:0 -50%;width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:rgba(59,31,14,.7);color:#fff;font-size:52px;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:6px}
+.gal-nav:hover{background:var(--p)}
+.gal-nav.gp{right:30px}
+.gal-nav.gn{left:30px}
+.gal-zoom{position:absolute;bottom:30px;left:30px;width:60px;height:60px;border-radius:16px;border:3px solid #fff;background:rgba(59,31,14,.7);color:#fff;font-size:30px;cursor:pointer}
+.gal-side{display:flex;flex-direction:column;gap:18px;min-height:0;min-width:0}
+.plaque{background:linear-gradient(#FFFDF7,#F6ECD9);border:3px solid #D6BC8A;border-radius:10px;box-shadow:0 12px 24px rgba(60,30,10,.18),inset 0 0 0 6px #FFFDF7;padding:18px 26px;position:relative}
+.plaque::before,.plaque::after{content:"";position:absolute;top:12px;width:12px;height:12px;border-radius:50%;background:radial-gradient(#E9C46A,#8B5A2B)}
+.plaque::before{right:12px}
+.plaque::after{left:12px}
+.pl-no{font-size:20px;font-weight:700;color:var(--muted)}
+.plaque h3{font-family:var(--head);font-size:40px;margin:2px 0}
+.pl-w{font-size:23px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.plaque p{font-size:26px;font-weight:600;line-height:1.55;margin:0 0 10px}
+.pl-who{display:inline-block;font-size:23px;font-weight:700;background:var(--amber-l);border-radius:12px;padding:5px 14px}
+.gal-foot{margin-top:auto;background:#DCFCE7;border:3px solid #15803D;border-right-width:12px;border-radius:18px;padding:12px 20px;font-family:var(--head);font-size:26px;font-weight:800;line-height:1.55;color:#000}
+.gal{height:690px}
+.gal-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gth{border:5px solid #E7D7B8;background:#fff;border-radius:8px;padding:0;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s;font-family:inherit;min-width:0}
+.gth img{width:100%;height:92px;object-fit:cover;display:block;filter:saturate(.7) brightness(.9)}
+.gth span{display:block;font-size:17px;font-weight:700;padding:4px 2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gth:hover{transform:translateY(-4px)}
+.gth.on{border-color:var(--c);transform:translateY(-6px);box-shadow:0 10px 20px rgba(60,30,10,.25)}
+.gth.on img{filter:none}
+.gal-light{position:absolute;inset:0;z-index:20;background:rgba(15,8,3,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:zoom-out;animation:inFade .3s both}
+.gal-light[hidden]{display:none}
+.gal-light img{max-width:88%;max-height:82%;border:10px solid #FFFDF7;box-shadow:0 30px 60px rgba(0,0,0,.6);animation:inZoom .4s both}
+.gl-cap{font-family:var(--head);font-size:36px;font-weight:800;color:#FDE68A}
+.gl-x{position:absolute;top:30px;left:30px;width:64px;height:64px;border-radius:50%;border:0;background:#fff;font-size:30px;cursor:pointer}
 .kfoot{margin-top:20px;text-align:center;font-family:var(--head);font-size:32px;font-weight:800;color:#047857}
 
 /* ===== اختيار من متعدد ===== */
@@ -819,10 +863,10 @@ const SLIDES = [
     title:'لوحات رسمتها <span class="hl">التجوية والتعرية</span> في وطني 🇸🇦',
     banner:'🌍 وطنكِ متحف طبيعي مفتوح.. صخوره وكثبانه وأوديته كلها من صنع التجوية والتعرية عبر ملايين السنين',
     cards:[
-      {i:'🐘', t:'جبل الفيل', where:'📍 العُلا', c:'#C2410C', p:'صخرة رملية ضخمة على شكل فيل، ارتفاعها نحو 52 مترًا.', who:'🌬️ الرياح + 🌧️ المطر'},
-      {i:'🏔️', t:'حافة العالم', where:'📍 جبال طويق قرب الرياض', c:'#7C2D12', p:'جروف صخرية شاهقة تطلّ على سهل واسع، كشفتها التعرية.', who:'🌊 الماء + ⬇️ الجاذبية'},
-      {i:'🏜️', t:'الربع الخالي', where:'📍 جنوب المملكة', c:'#D97706', p:'من أكبر الصحاري الرملية في العالم، كثبانه تبنيها الرياح وتحرّكها.', who:'🌬️ الرياح (تعرية وترسيب)'},
-      {i:'🏞️', t:'الأودية', where:'📍 مثل وادي حنيفة', c:'#0284C7', p:'حفرتها السيول، وحملت الطمي فصارت تربتها خصبة للنخيل والزرع.', who:'🌊 الماء الجاري'}
+      {img:'ksa/elephant.jpg', i:'🐘', t:'جبل الفيل', where:'📍 العُلا', c:'#C2410C', p:'صخرة رملية ضخمة على شكل فيل، ارتفاعها نحو 52 مترًا.', who:'🌬️ الرياح + 🌧️ المطر'},
+      {img:'ksa/edge.jpg', i:'🏔️', t:'حافة العالم', where:'📍 جبال طويق قرب الرياض', c:'#7C2D12', p:'جروف صخرية شاهقة تطلّ على سهل واسع، كشفتها التعرية.', who:'🌊 الماء + ⬇️ الجاذبية'},
+      {img:'ksa/empty-quarter.jpg', i:'🏜️', t:'الربع الخالي', where:'📍 جنوب المملكة', c:'#D97706', p:'من أكبر الصحاري الرملية في العالم، كثبانه تبنيها الرياح وتحرّكها.', who:'🌬️ الرياح (تعرية وترسيب)'},
+      {img:'ksa/wadi.jpg', i:'🏞️', t:'الأودية', where:'📍 مثل وادي حنيفة', c:'#0284C7', p:'حفرتها السيول، وحملت الطمي فصارت تربتها خصبة للنخيل والزرع.', who:'🌊 الماء الجاري'}
     ],
     footer:'🌳 «مبادرة السعودية الخضراء» تستهدف زراعة 10 مليارات شجرة داخل المملكة.. والأشجار تحمي التربة من التعرية!',
     notes:'اسألي: «من زارت واحدًا من هذه الأماكن؟». اربطي المبادرة بنتيجة تحدّي المهندسة: النباتات أفضل حماية للتربة.' },
@@ -1390,9 +1434,39 @@ const T={
   },
 
   ksa:{
-    html:s=>`${head(s)}<div class="s-body"><div class="kbanner st">${s.banner}</div>
-      <div class="ksa">${s.cards.map(c=>`<div class="kcard st" style="--c:${c.c}"><div class="ki float">${c.i}</div><h3>${c.t}</h3><div class="where">${c.where}</div><p>${c.p}</p><div class="who">${c.who}</div></div>`).join('')}</div>
-      <div class="kfoot st">${s.footer}</div></div>`
+    html:s=>`${head(s)}<div class="s-body"><div class="gal">
+      <div class="gal-main st"><div class="gal-spot"></div><div class="gal-frame">
+          <img class="gal-img kb" src="${s.cards[0].img}" alt="${s.cards[0].t}">
+          <span class="gal-cnt">1 / ${s.cards.length}</span>
+          <button class="gal-nav gp" aria-label="السابقة">›</button><button class="gal-nav gn" aria-label="التالية">‹</button>
+          <button class="gal-zoom" aria-label="عرض كامل">⛶</button></div></div>
+      <div class="gal-side st">
+        <div class="plaque"><div class="pl-no"></div><h3 class="pl-t"></h3><div class="pl-w"></div><p class="pl-p"></p><div class="pl-who"></div></div>
+        <div class="gal-thumbs">${s.cards.map((c,i)=>`<button class="gth${i?'':' on'}" data-i="${i}" style="--c:${c.c}"><img src="${c.img}" alt="${c.t}"><span>${c.i} ${c.t}</span></button>`).join('')}</div>
+        <div class="row" style="gap:12px;justify-content:center"><button class="btn sm amber gal-play">▶ جولة في المعرض</button></div>
+        <div class="gal-foot">${s.footer}</div>
+      </div></div></div>
+      <div class="gal-light" hidden><img alt=""><div class="gl-cap"></div><button class="gl-x" aria-label="إغلاق">✕</button></div>`,
+    init:(el,s,ctx)=>{
+      const N=s.cards.length,img=$('.gal-img',el),th=$$('.gth',el),lb=$('.gal-light',el),play=$('.gal-play',el);let cur=0,iv=null;
+      const openLb=()=>{const c=s.cards[cur];$('img',lb).src=c.img;$('.gl-cap',lb).textContent=`${c.i} ${c.t} — ${c.where.replace('📍 ','')}`;lb.hidden=false;};
+      const show=(i,quiet)=>{cur=(i+N)%N;const c=s.cards[cur];
+        img.classList.remove('kb','in');img.style.opacity=0;
+        setTimeout(()=>{img.src=c.img;img.alt=c.t;img.offsetWidth;img.style.opacity=1;img.classList.add('kb','in');},quiet?0:280);
+        $('.gal-cnt',el).textContent=`${cur+1} / ${N}`;
+        $('.pl-no',el).textContent=`🖼️ اللوحة ${cur+1} من ${N}`;$('.pl-t',el).textContent=`${c.i} ${c.t}`;$('.pl-t',el).style.color=c.c;
+        $('.pl-w',el).textContent=c.where;$('.pl-p',el).textContent=c.p;$('.pl-who',el).textContent=`🔍 من صنعها؟ ${c.who}`;
+        const pl=$('.plaque',el);pl.style.animation='none';pl.offsetWidth;pl.style.animation='rise .45s both';
+        th.forEach((b,k)=>b.classList.toggle('on',k===cur));if(!quiet)Sound.pop();
+        if(!lb.hidden)openLb();};
+      const stop=()=>{clearInterval(iv);iv=null;play.textContent='▶ جولة في المعرض';};
+      $('.gn',el).onclick=()=>{stop();show(cur+1);};$('.gp',el).onclick=()=>{stop();show(cur-1);};
+      th.forEach(b=>b.onclick=()=>{stop();show(+b.dataset.i);});
+      $('.gal-zoom',el).onclick=openLb;img.onclick=openLb;
+      lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('gl-x'))lb.hidden=true;};
+      play.onclick=()=>{if(iv)return stop();play.textContent='⏸ إيقاف الجولة';show(cur+1);iv=setInterval(()=>show(cur+1),4500);};
+      ctx.onLeave.push(()=>{stop();lb.hidden=true;});
+      show(0,true);}
   },
 
   tf:{
