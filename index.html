@@ -101,7 +101,7 @@ button{font-family:inherit}
 #lessonValue{position:absolute;top:16px;left:24px;z-index:6;max-width:600px;display:flex;align-items:center;gap:12px;background:rgba(240,253,244,.95);border:3px solid #15803D;border-radius:18px;padding:8px 16px;box-shadow:0 6px 16px rgba(21,128,61,.18);font-size:20px;font-weight:700;line-height:1.45;color:#14532D;transition:opacity .4s}
 #lessonValue b{flex:none;font-family:var(--head);font-size:20px;background:#15803D;color:#fff;border-radius:12px;padding:4px 10px}
 #lessonValue[hidden]{display:none}
-.ant{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;height:100%}
+.ant{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:28px;height:100%;max-width:1400px;margin:0 auto}
 .ant-c .f{border-bottom-width:12px}
 .ant-i{font-size:96px;line-height:1.15}
 .ant-c .f h4{font-size:58px;color:var(--c);margin:6px 0}
@@ -526,6 +526,7 @@ body.idle #hint{opacity:0}
 .xcard{border-radius:30px;padding:26px;text-align:center;color:#fff;box-shadow:var(--shadow);min-height:280px}
 .xcard .xn{font-family:var(--head);font-size:110px;font-weight:900;line-height:1}
 .xcard p{font-size:32px;font-weight:700;line-height:1.5;margin:10px 0 0}
+.xcard p small{display:block;margin-top:10px;font-size:26px;font-weight:600;background:rgba(255,255,255,.2);border-radius:14px;padding:4px 12px}
 .votes{display:flex;gap:22px;justify-content:center;margin-top:30px;align-items:center;flex-wrap:wrap}
 .closing{display:grid;grid-template-columns:1fr 1fr;gap:40px;height:100%;align-items:center}
 .hw{background:#fff;border-radius:34px;padding:28px 36px;box-shadow:var(--shadow)}
@@ -552,6 +553,9 @@ body.idle #hint{opacity:0}
 .dph img{width:100%;height:100%;object-fit:cover;display:block}
 .dph figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:18px;padding:10px 16px;font-size:24px;font-weight:700;line-height:1.5;border-right:8px solid var(--leaf)}
 .dph .book{position:absolute;top:12px;right:12px;background:var(--deep);color:#fff;border-radius:999px;padding:4px 14px;font-size:19px;font-weight:700}
+.dph .pv-badge{bottom:auto;top:12px;left:12px}
+.dep-vbtn{display:flex;justify-content:center;margin-top:22px}
+.dep-vbtn .btn{background:var(--leaf);box-shadow:0 6px 0 #14532D;font-size:34px;padding:14px 44px}
 .dph .peek-a{color:var(--deep);margin-top:4px;font-size:22px}
 .settle-book{display:flex;gap:14px;align-items:center}
 .settle-book img{width:120px;border-radius:14px;background:#fff;box-shadow:var(--shadow)}
@@ -914,6 +918,14 @@ const SLIDES = [
     poll:['🔨 إنسان نحته','🌬️ الرياح والمطر','🌋 بركان'],
     notes:'احكي للطالبات قصة جبل الفيل: في محافظة العُلا، ارتفاعه نحو 52 مترًا، لم يمسّه إزميل ولا مطرقة، بل نحتته الرياح والمطر والحرارة ببطء شديد خلال ملايين السنين. ثم اطلبي منهن التصويت (اضغطي زر الإجابة لكل طالبة ترفع يدها)، واختمي بأن السرّ هو التجوية والتعرية.. درسنا اليوم!' },
 
+  /* 4) العصف الذهني */
+  { type:'brainstorm', anim:'zoom', stage:'التمهيد', strategy:'🌪️ العصف الذهني',
+    title:'عصف ذهني ⚡',
+    question:'ماذا يحدث لصخرة تبقى في الشمس والمطر والرياح سنين طويلة؟ 🤔',
+    seconds:60,
+    ideas:['تتشقّق 💔','تصغر 🤏','يتغيّر لونها 🎨','تتكسّر قطعًا 🪨','تصير رملًا ⏳','تنتقل لمكان آخر 🚚'],
+    notes:'اكتبي أفكار الطالبات واضغطي Enter. زر 💡 يضيف أفكارًا مقترحة. احتفظي بفكرتَي «تتكسّر» و«تنتقل» لأنهما مدخل التجوية والتعرية.' },
+
   /* 3) الأهداف */
   { type:'goals', anim:'fade', stage:'نواتج التعلّم', strategy:'🎯 أهداف واضحة',
     title:'في نهاية الدرس ستكونين قادرة على.. 🎯',
@@ -943,20 +955,12 @@ const SLIDES = [
     wazn:{ masks:[['ت','x'],['ج','r'],['و','r'],['ي','r'],['ة','x']], key:[['ت','x'],['ف','r'],['ع','r'],['ل','r'],['ة','x']] },
     notes:'اكشفي سلسلة كل كلمة بالضغط على زر «اكشفي». اسألي: «ما الكلمة التي نسمعها في نشرة الأحوال الجوية؟» (الجوّ). ثم اربطي: التعرية تجعل الأرض «عارية» من تربتها. الحروف البرتقالية في الوزن زائدة، والزرقاء حروف الجذر.' },
 
-  /* 4) العصف الذهني */
-  { type:'brainstorm', anim:'zoom', stage:'التمهيد', strategy:'🌪️ العصف الذهني',
-    title:'عصف ذهني ⚡',
-    question:'ماذا يحدث لصخرة تبقى في الشمس والمطر والرياح سنين طويلة؟ 🤔',
-    seconds:60,
-    notes:'اكتبي أفكار الطالبات بخط يدكِ على السبورة: اختاري اللون والسُّمك من الأعلى، والممحاة لمسح جزء، و↩️ للتراجع، و🗑️ لمسح السبورة كلها. أفكار متوقعة: تتشقّق، تصغر، يتغيّر لونها، تتكسّر قطعًا، تصير رملًا، تنتقل لمكان آخر. احتفظي بفكرتَي «تتكسّر» و«تنتقل» لأنهما مدخل التجوية والتعرية.' },
-
   /* 6.5) الكلمة وضدّها (ربط باللغة العربية) */
   { type:'antonyms', anim:'zoom', stage:'ربط باللغة العربية', strategy:'🔄 الكلمة وضدّها',
     title:'الكلمة <span class="hl">وضدّها</span> 🔄 <small class="muted" style="font-size:28px">(اضغطي البطاقة)</small>',
     pairs:[
       {w:'التجوية', m:'تفتّتُ الصخور وتكسّرها', i:'🧩', o:'التماسك', om:'بقاءُ الصخرة قويّةً متماسكة', oi:'🪨', c:'#0284C7', ex:'التجوية تُضعِف تماسكَ الصخرة حتى تتفتّت.'},
-      {w:'التعرية', m:'كشفُ الأرض ونقلُ تربتها', i:'🏜️', o:'التغطية (الكِساء)', om:'سترُ الأرض وحمايتها', oi:'🌳', c:'#C2410C', ex:'النباتات تكسو الأرضَ فتحميها من التعرية.'},
-      {w:'الترسيب', m:'استقرارُ الفتات في مكان جديد', i:'📥', o:'الجَرْف', om:'حملُ الفتات وإبعادُه', oi:'🌊', c:'#15803D', ex:'السيلُ يجرفُ الطين، ثم يترسّبُ حين تهدأ المياه.'}
+      {w:'التعرية', m:'كشفُ الأرض ونقلُ تربتها', i:'🏜️', o:'التغطية (الكِساء)', om:'سترُ الأرض وحمايتها', oi:'🌳', c:'#C2410C', ex:'النباتات تكسو الأرضَ فتحميها من التعرية.'}
     ],
     notes:'اطلبي من الطالبات تخمين الضدّ قبل قلب البطاقة. ضدّ التجوية (التفتّت) هو «التماسك». ثم اقرئي المثال في ظهر البطاقة، واطلبي من طالبة أن تكوّن جملة تجمع الكلمة وضدّها.' },
 
@@ -982,8 +986,8 @@ const SLIDES = [
       {i:'🌡️', t:'الحرارة والبرودة', c:'#D97706', b:'الصخرة تتمدّد في حرّ النهار وتنكمش في برد الليل، فتتشقّق مع الأيام.'},
       {i:'🌱', t:'جذور النباتات', c:'#15803D', video:'videos/plants.mp4', b:'تنمو الجذور داخل الشقوق وتكبر، فتدفع الصخر وتشقّه.'},
       {i:'🌬️', t:'الرياح والرمال', c:'#A16207', scene:'wind', b:'الرياح تقذف حبات الرمل على الصخر فتبريه وتصقله مثل ورق الصنفرة.'},
-      {i:'🐜', t:'الحيوانات', c:'#7C2D12', video:'videos/animals.mp4', b:'تحفر الجحور والأنفاق فتفكّك الصخور والتربة.'},
-      {i:'🧪', t:'الماء والهواء', c:'#BE123C', b:'يتفاعلان مع مادة الصخر فيغيّرانها ويضعفانها، مثل صدأ الحديد.'}
+      {i:'🧪', t:'الماء والهواء', c:'#BE123C', b:'يتفاعلان مع مادة الصخر فيغيّرانها ويضعفانها، مثل صدأ الحديد.'},
+      {i:'🐜', t:'الحيوانات', c:'#7C2D12', video:'videos/animals.mp4', b:'تحفر الجحور والأنفاق فتفكّك الصخور والتربة.'}
     ],
     notes:'كل طالبة تختار بطاقة وتقلبها وتقرؤها، ثم تذكر مثالًا رأته (رصيف مشقوق بجذور شجرة، حائط تغيّر لونه...).' },
 
@@ -1023,7 +1027,7 @@ const SLIDES = [
     notes:'1) تختار الطالبات الكأس المتوقّع (الفرضية). 2) «ضعي الطباشير» ثم «شغّلي الزمن»: 24 ساعة تمرّ في 8 ثوانٍ. 3) اضغطي «قيسي» أثناء التشغيل لتسجيل الأطوال (ربط بالرياضيات: اطرحن الطول الأخير من 6 لمعرفة كم تآكلت). الماء هو «المجموعة الضابطة» للمقارنة. الأرقام محاكاة تقريبية. التجربة الحقيقية: قطعة طباشير في كأس خل بإشراف المعلمة، وتظهر الفقاعات خلال دقائق.' },
 
   /* 11) سؤال */
-  { type:'mcq', anim:'zoom', stage:'التقويم الفوري', strategy:'✅ اختاري الإجابة',
+  { type:'mcq', anim:'zoom', stage:'التقويم التكويني', strategy:'✅ اختاري الإجابة',
     title:'تحقّق سريع ⚡',
     q:'أيّ مما يلي يُعدّ تجوية؟',
     options:[ {i:'🌬️',t:'الرياح تنقل الرمال'}, {i:'🌱',t:'جذور شجرة تشقّ صخرة'}, {i:'🌊',t:'سيل يجرف التربة'}, {i:'🏞️',t:'طين يترسّب عند الوادي'} ],
@@ -1038,7 +1042,7 @@ const SLIDES = [
       {img:'book/river.jpg',     i:'🌊', t:'المياه الجارية', c:'#0284C7', a:'تنتقل الصخور بفعل المياه الجارية.'},
       {img:'book/dunes.jpg',     i:'🌬️', t:'الرياح', c:'#A16207', a:'تنقل الرياح الحبيبات الصغيرة من الرمل أو الصخر.'},
       {img:'book/e-gravity.jpg', i:'⬇️', t:'الجاذبية', c:'#7C2D12', a:'سقطت هذه الصخور إلى الأسفل بفعل قوة الجاذبية.',
-       video:'videos/gravity.mp4', more:'الجاذبية قوة تسحب الأشياء نحو الأرض. عندما تتفتّت الصخور على الجبال والمنحدرات، تسحبها الجاذبية فتتدحرج وتنزلق إلى الأسفل، فتنتقل من مكانها إلى مكان آخر.. وهذه تعرية!'},
+       video:'videos/gravity-part1.mp4', more:'الجاذبية قوة تسحب الأشياء نحو الأرض. عندما تتفتّت الصخور على الجبال والمنحدرات، تسحبها الجاذبية فتتدحرج وتنزلق إلى الأسفل، فتنتقل من مكانها إلى مكان آخر.. وهذه تعرية!'},
       {i:'🌊', t:'الأمواج البحرية', c:'#0E7490', a:'تحمل الأمواج فتات الصخور وتنقله إلى أماكن أخرى.'}
     ],
     note:'📥 وأين يذهب الفتات؟ يستقرّ في مكان جديد، وهذا اسمه <b>الترسيب</b>.',
@@ -1055,7 +1059,7 @@ const SLIDES = [
     ],
     photos:[
       {img:'book/river.jpg', cap:'🌊 مياه الأنهار والسيول', a:'تحمل فُتات الصخور وتنقله ليتجمّع في أماكن أخرى، وحين تبطؤ يترسّب.'},
-      {img:'book/dunes.jpg', cap:'🏜️ تترسّب حبيبات الرمل مشكّلةً الكثبان الرملية', a:'الرياح تنقل حبيبات الرمل الصغيرة ثم ترسّبها، والكثبان من الظواهر التي تميّز الصحراء.'}
+      {img:'book/dunes.jpg', video:'videos/deposit-part2.mp4', vtitle:'🎬 كيف يحدث الترسيب؟', cap:'🏜️ تترسّب حبيبات الرمل مشكّلةً الكثبان الرملية', a:'الرياح تنقل حبيبات الرمل الصغيرة ثم ترسّبها، والكثبان من الظواهر التي تميّز الصحراء.'}
     ],
     notes:'التعريف ونصّ البطاقات من الكتاب ص 147 («فالترسيب عملية تجميع لفتات الصخور في أماكن مختلفة»). اكشفي الفراغين، ثم اضغطي الصورتين. اسألي: «ما العملية التي تحدث قبل الترسيب؟» (التعرية). الصورتان من الكتاب.' },
 
@@ -1097,6 +1101,25 @@ const SLIDES = [
     task:'🧩 اقرئي العبارة.. ثم اضغطي على الصندوق المناسب: هل الصخر <b>تفتّت</b> أم <b>انتقل</b>؟',
     notes:'السؤال السحري لكل عبارة: «هل تحرّك الفتات من مكانه؟» إن تحرّك فهي تعرية.' },
 
+  /* 15) تجربة افتراضية 2 + تحدّي المهندسة */
+  { type:'erosionlab', noSteamSlide:true, steam:{S:'الماء وميل التلّ يزيدان انجراف التربة.', T:'محاكاة رقمية للمطر والتربة.', E:'نصمّم حماية لبيت الجدّة، ونختبرها ونحسّنها.', M:'نحسب نسبة الانجراف، ونلتزم بميزانية 8 ريالات.'}, anim:'zoom', stage:'تجربة افتراضية + تحدّي ستيم', strategy:'🏗️ E هندسة + 📏 M رياضيات',
+    title:'تحدّي المهندسة: احمي <span class="hl">بيت الجدّة</span> من الانجراف 🏠',
+    budget:8,
+    prots:[
+      {k:'plants', i:'🌱', t:'نباتات', cost:4, p:.6},
+      {k:'rocks',  i:'🪨', t:'حجارة',  cost:3, p:.35},
+      {k:'wall',   i:'🧱', t:'جدار',   cost:5, p:.5}
+    ],
+    notes:'المرحلة 1 (تجربة): بدون أي حماية، غيّري «الميل» أو «المطر» مرة واحدة فقط في كل محاولة (المتغيّر المستقل) وسجّلي النتيجة. المرحلة 2 (هندسة): ميزانيتك 8 ريالات فقط! جرّبي التركيبات وابحثي عن أقل نسبة انجراف. السر: النباتات + الحجارة هي الأفضل، لأن الجذور تمسك التربة.' },
+
+  /* 16) سؤال */
+  { type:'mcq', anim:'zoom', stage:'التقويم التكويني', strategy:'✅ اختاري الإجابة',
+    title:'سؤال المهندسة 🏗️',
+    q:'ما أفضل طريقة لحماية تربة التلّ من الانجراف؟',
+    options:[ {i:'🌱',t:'زراعة النباتات'}, {i:'🪓',t:'قطع الأشجار'}, {i:'⛰️',t:'زيادة ميل التلّ'}, {i:'🚿',t:'رشّ التربة بماء كثير'} ],
+    answer:0,
+    explain:'جذور النباتات تمسك حبيبات التربة فلا يجرفها الماء ولا الرياح بسهولة.' },
+
   /* 14) ستيم */
   { type:'steam', anim:'zoom', stage:'منهجية ستيم STEAM', strategy:'🛠️ التكامل بين المواد',
     title:'درسنا بعيون <span class="hl">ستيم</span> 🛠️ <small class="muted" style="font-size:28px">(اضغطي الحرف)</small>',
@@ -1109,25 +1132,6 @@ const SLIDES = [
     ],
     edp:['اسألي','تخيّلي','خطّطي','نفّذي واختبري','حسّني'],
     notes:'اكشفي الحروف بالترتيب. ثم اقرئي خطوات «التصميم الهندسي» لأن الطالبات سيستخدمنها في التحدي التالي.' },
-
-  /* 15) تجربة افتراضية 2 + تحدّي المهندسة */
-  { type:'erosionlab', steam:{S:'الماء وميل التلّ يزيدان انجراف التربة.', T:'محاكاة رقمية للمطر والتربة.', E:'نصمّم حماية لبيت الجدّة، ونختبرها ونحسّنها.', M:'نحسب نسبة الانجراف، ونلتزم بميزانية 8 ريالات.'}, anim:'zoom', stage:'تجربة افتراضية + تحدّي ستيم', strategy:'🏗️ E هندسة + 📏 M رياضيات',
-    title:'تحدّي المهندسة: احمي <span class="hl">بيت الجدّة</span> من الانجراف 🏠',
-    budget:8,
-    prots:[
-      {k:'plants', i:'🌱', t:'نباتات', cost:4, p:.6},
-      {k:'rocks',  i:'🪨', t:'حجارة',  cost:3, p:.35},
-      {k:'wall',   i:'🧱', t:'جدار',   cost:5, p:.5}
-    ],
-    notes:'المرحلة 1 (تجربة): بدون أي حماية، غيّري «الميل» أو «المطر» مرة واحدة فقط في كل محاولة (المتغيّر المستقل) وسجّلي النتيجة. المرحلة 2 (هندسة): ميزانيتك 8 ريالات فقط! جرّبي التركيبات وابحثي عن أقل نسبة انجراف. السر: النباتات + الحجارة هي الأفضل، لأن الجذور تمسك التربة.' },
-
-  /* 16) سؤال */
-  { type:'mcq', anim:'zoom', stage:'التقويم الفوري', strategy:'✅ اختاري الإجابة',
-    title:'سؤال المهندسة 🏗️',
-    q:'ما أفضل طريقة لحماية تربة التلّ من الانجراف؟',
-    options:[ {i:'🌱',t:'زراعة النباتات'}, {i:'🪓',t:'قطع الأشجار'}, {i:'⛰️',t:'زيادة ميل التلّ'}, {i:'🚿',t:'رشّ التربة بماء كثير'} ],
-    answer:0,
-    explain:'جذور النباتات تمسك حبيبات التربة فلا يجرفها الماء ولا الرياح بسهولة.' },
 
   /* 17) وطني */
   { type:'ksa', anim:'zoom', stage:'ربط بالوطن', strategy:'🇸🇦 هويتي الوطنية',
@@ -1142,40 +1146,11 @@ const SLIDES = [
     footer:'🌳 «مبادرة السعودية الخضراء» تستهدف زراعة 10 مليارات شجرة داخل المملكة.. والأشجار تحمي التربة من التعرية!',
     notes:'اسألي: «من زارت واحدًا من هذه الأماكن؟». اربطي المبادرة بنتيجة تحدّي المهندسة: النباتات أفضل حماية للتربة.' },
 
-  /* 18) صح أم خطأ */
-  { type:'tf', anim:'slide', stage:'التقويم التكويني', strategy:'✔️✖️ صح أم خطأ',
-    title:'صح أم خطأ؟ 🤔 <small class="muted" style="font-size:28px">(1 = صحيحة ، 2 = خطأ)</small>',
-    items:[
-      {t:'التجوية تعني نقل الصخور من مكان إلى آخر.', a:false, fix:'هذه <b>التعرية</b>.. أما التجوية فهي تفتيت الصخور في مكانها.'},
-      {t:'جذور النباتات يمكن أن تشقّ الصخور.', a:true},
-      {t:'الماء يتمدّد عندما يتجمّد فيوسّع شقوق الصخور.', a:true},
-      {t:'الرياح من عوامل التعرية.', a:true},
-      {t:'التجوية والتعرية تحدثان في يوم واحد فقط.', a:false, fix:'تحدثان غالبًا <b>ببطء شديد</b> خلال سنين طويلة.'},
-      {t:'كلمة «التجوية» مأخوذة من كلمة «الجوّ».', a:true},
-      {t:'زراعة النباتات تزيد انجراف التربة.', a:false, fix:'بل <b>تقلّله</b>، لأن الجذور تمسك التربة.'}
-    ] },
-
-  /* 19) تحدّي الدقيقة */
-  { type:'challenge', steamName:'تحدّي الدقيقة', steam:{S:'نفرّق بين التجوية والتعرية بسرعة.', T:'مؤقّت رقمي ونقاط تُحسب تلقائيًا.', M:'نعدّ النقاط في 60 ثانية.'}, anim:'zoom', stage:'التقويم التكويني', strategy:'⏱️ تحدّي الدقيقة',
-    title:'تحدّي الدقيقة: تجوية 🔨 أم تعرية 🚚؟',
-    seconds:60, labels:['🔨 تجوية','🚚 تعرية'],
-    items:[
-      {t:'حجر يتشقّق من البرد الشديد', a:0},
-      {t:'رمال تطير مع العاصفة', a:1},
-      {t:'سيل يحمل الحصى إلى الوادي', a:1},
-      {t:'جذر شجرة يكسر الرصيف', a:0},
-      {t:'صخرة تتدحرج من الجبل', a:1},
-      {t:'سور قديم يتفتّت من المطر', a:0},
-      {t:'كثيب رملي يتحرك ببطء', a:1},
-      {t:'نملة تحفر بين الصخور', a:0}
-    ],
-    notes:'قسّمي الصف فريقين يتناوبان. 1 = تجوية، 2 = تعرية.' },
-
   /* 20.5) التقويم الختامي: جزيرة الكنز 🏝️
      الإحداثيات بمقاس صورة التصميم (2576×1438):
      spot = مربع اللافتة القابل للضغط [يسار، أعلى، يمين، أسفل] ، feet = مكان وقوف القرصانة ، via = نقاط في الطريق
      a = رقم الإجابة الصحيحة (0 = الخيار الأول) */
-  { type:'treasure', steam:{S:'نراجع التجوية والتعرية والترسيب.', T:'لعبة رقمية بأصوات وخريطة تفاعلية.', A:'رسومات الجزيرة والقرصانة.', M:'نجمع العملات ونحسب نسبة الإجابات الصحيحة.'}, anim:'zoom', cls:'treasure-slide',
+  { type:'treasure', noSteamSlide:true, steam:{S:'نراجع التجوية والتعرية والترسيب.', T:'لعبة رقمية بأصوات وخريطة تفاعلية.', A:'رسومات الجزيرة والقرصانة.', M:'نجمع العملات ونحسب نسبة الإجابات الصحيحة.'}, anim:'zoom', cls:'treasure-slide',
     W:2576, H:1438, voice:'treasure/voice/', start:'treasure/start.jpg', map:'treasure/map.jpg',
     ui:{ start:[920,810,1665,1100], how:[190,905,685,1070], scroll:[1710,1165,2040,1420], sounds:[1035,1180,1525,1345], music:[2020,1035,2355,1200], parrot:[2350,470,2545,775] },
     hud:[62,40], go:[2105,1240,2500,1395], chest:[2270,50,2500,290], chestFeet:[2210,335], chestVia:[[2050,430]], startFeet:[330,1330],
@@ -1219,12 +1194,12 @@ const SLIDES = [
   { type:'exit', anim:'fade', stage:'التقويم الختامي', strategy:'🎫 تذكرة الخروج',
     title:'تذكرة الخروج 🎫 (3 – 2 – 1)',
     cards:[
-      {n:'3', c:'#0284C7', t:'عوامل تُحدث التجوية أو التعرية'},
-      {n:'2', c:'#C2410C', t:'مثالان رأيتهما حولكِ في الحيّ أو الحديقة'},
-      {n:'1', c:'#15803D', t:'سؤال ما زال يدور في ذهنكِ'}
+      {n:'3', c:'#0284C7', t:'أشياء تُفتّت الصخور أو تنقلها 🪨<small>مثل: الماء 💧</small>'},
+      {n:'2', c:'#C2410C', t:'كلمتان جديدتان تعلّمتهما اليوم ✍️<small>مثل: التجوية</small>'},
+      {n:'1', c:'#15803D', t:'شيء واحد أحببتِه في الدرس 💛'}
     ],
     votes:['😀 فهمتُ تمامًا','🙂 أحتاج قليلًا','🤔 أحتاج مساعدة'],
-    notes:'ارفعن الأيدي لكل مستوى فهم، واضغطي الزر للعدّ (التقييم الذاتي).' },
+    notes:'إجابات متوقعة: (3) الماء، الرياح، الجاذبية، الحرارة، جذور النباتات، الحيوانات. (2) التجوية، التعرية، الترسيب، الفتات. (1) إجابة حرّة. ثم ارفعن الأيدي لكل مستوى فهم، واضغطي الزر للعدّ (التقييم الذاتي).' },
 
   /* 23) الختام */
   { type:'closing', anim:'zoom', stage:'الواجب والختام', strategy:'🚀 تحفيز',
@@ -1604,11 +1579,13 @@ const T={
   brainstorm:{
     html:s=>`${head(s)}<div class="s-body"><div class="bs-grid">
       <div class="col" style="min-height:0"><div class="bs-q st">${s.question}</div>
-        <div class="bs-board st">${inkHTML()}</div></div>
+        <div class="bs-input st"><input id="bsInput" type="text" placeholder="اكتبي فكرة واضغطي Enter ✍️"><button class="btn add">➕ أضيفي</button><button class="btn soft idea" title="أفكار مقترحة">💡</button></div>
+        <div class="bubbles st"><div class="empty">الأفكار ستظهر هنا 💭</div></div></div>
       <div class="col center st">${timerHTML(s.seconds,'⏳ وقت التفكير')}<div class="mid muted" style="text-align:center">لا توجد إجابة خاطئة 🧡</div></div></div></div>`,
-    init:(el,s,ctx)=>{
-      mountInk($('.bs-board',el));
-      mountTimer($('.timer',el),ctx);}
+    init:(el,s,ctx)=>{const inp=$('input',el),box=$('.bubbles',el);let n=0;const ideas=shuffle(s.ideas);
+      const add=t=>{t=t.trim();if(!t)return;$('.empty',box)?.remove();const b=document.createElement('span');b.className='bubble';const k=n++%pastel.length;b.style.background=pastel[k];b.style.color=pastelInk[k];b.style.rotate=((Math.random()-.5)*6)+'deg';b.textContent=t;b.title='اضغطي للحذف';b.onclick=()=>b.remove();box.appendChild(b);Sound.pop();};
+      $('.add',el).onclick=()=>{add(inp.value);inp.value='';inp.focus();};inp.onkeydown=e=>{if(e.key==='Enter'){add(inp.value);inp.value='';}};
+      $('.idea',el).onclick=()=>{if(ideas.length)add(ideas.pop());else toast('انتهت الأفكار المقترحة 💡');};mountTimer($('.timer',el),ctx);}
   },
 
   words:{
@@ -2038,9 +2015,15 @@ const T={
       <div class="def dep-def st">${s.parts.map(p=>typeof p==='string'?p:`<button class="blank" data-w="${p.w}">؟</button>`).join(' ')}</div>
       <div class="dep">
         <div class="dchain st">${s.chain.map((c,i)=>`${i?'<div class="darr">⬇</div>':''}<div class="dstep${c.me?' me':''}" style="--c:${c.c}"><span class="di">${c.i}</span><div><b>${c.t}</b><span>${c.d}</span></div></div>`).join('')}</div>
-        ${s.photos.map(p=>`<figure class="dph peek st"><img src="${p.img}" alt="${p.cap}"><span class="book">📗 من كتابي</span><figcaption>${p.cap}<div class="peek-a">${p.a}</div></figcaption></figure>`).join('')}
-      </div></div>`,
-    init:el=>$$('.blank',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.textContent=b.dataset.w;b.classList.add('on');Sound.pop();if(!$$('.blank:not(.on)',el).length)celebrate();})
+        ${s.photos.map(p=>`<figure class="dph peek st"><img src="${p.img}" alt="${p.cap}"><span class="book">📗 من كتابي</span>${p.video?'<span class="pv-badge">🎬 فيديو</span>':''}<figcaption>${p.cap}<div class="peek-a">${p.a}${p.video?'<br><button class="pv-again">🎬 شاهدي الفيديو</button>':''}</div></figcaption></figure>`).join('')}
+      </div>${s.photos.some(p=>p.video)?`<div class="dep-vbtn st"><button class="btn dep-play">🎬 شاهدي فيديو الترسيب</button></div>${bigCardHTML}`:''}</div>`,
+    init:(el,s,ctx)=>{$$('.blank',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.textContent=b.dataset.w;b.classList.add('on');Sound.pop();if(!$$('.blank:not(.on)',el).length)celebrate();});
+      if(!s.photos.some(p=>p.video))return;const big=bigCard(el,ctx);
+      $$('.dph',el).forEach((d,i)=>{const p=s.photos[i];if(!p.video)return;
+        const open=()=>big.open(d,{c:'#15803D',title:p.vtitle||p.cap,video:p.video,text:p.a});
+        d.addEventListener('click',()=>{if(d.classList.contains('open'))setTimeout(open,350);});
+        $('.pv-again',d).onclick=e=>{e.stopPropagation();open();};
+        $('.dep-play',el).onclick=open;});}
   },
 
   settle:{
@@ -2253,8 +2236,9 @@ const T={
 
 /* 🛠️ شريحة «بعيون ستيم» تُضاف تلقائيًا قبل كل نشاط فيه steam:{...}
    (الحروف المستخدمة في النشاط تُضاء، والباقي رمادي) */
-(()=>{const edp=(SLIDES.find(x=>x.type==='steam')||{}).edp||['اسألي','تخيّلي','خطّطي','نفّذي واختبري','حسّني'];
-  for(let i=SLIDES.length-1;i>=0;i--){const s=SLIDES[i];if(!s.steam||(i>0&&SLIDES[i-1].type==='steam'))continue;
+const AUTO_STEAM_SLIDES=false; /* اجعليها true لإرجاع شرائح «قبل نشاط...: ماذا سنفعل؟» */
+(()=>{if(!AUTO_STEAM_SLIDES)return;const edp=(SLIDES.find(x=>x.type==='steam')||{}).edp||['اسألي','تخيّلي','خطّطي','نفّذي واختبري','حسّني'];
+  for(let i=SLIDES.length-1;i>=0;i--){const s=SLIDES[i];if(!s.steam||s.noSteamSlide||(i>0&&SLIDES[i-1].type==='steam'))continue;
     const name=s.steamName||(s.title||'').replace(/<[^>]+>/g,'').replace(/^[^:]*:\s*/,'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/\s+/g,' ').trim()||'جزيرة الكنز';
     SLIDES.splice(i,0,{type:'steam',anim:'zoom',auto:true,stage:'منهجية ستيم STEAM',strategy:'🛠️ قبل النشاط',
       title:`قبل نشاط <span class="hl">«${name}»</span>: ماذا سنفعل؟ 🛠️ <small class="muted" style="font-size:28px">(اضغطي الحرف)</small>`,
