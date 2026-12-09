@@ -93,13 +93,13 @@ button{font-family:inherit}
 .verse{font-family:'Amiri','Traditional Arabic',serif;font-weight:700;color:var(--deep);line-height:1.9}
 
 /* ===== التحكم ===== */
-#controls{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:5px;direction:ltr;background:rgba(59,31,14,.88);backdrop-filter:blur(10px);padding:5px 7px;border-radius:999px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .4s,transform .4s}
-#controls button{border:none;background:rgba(255,255,255,.13);color:#fff;font-size:clamp(13px,.9vw,15px);font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
+#controls{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;direction:ltr;background:rgba(59,31,14,.88);backdrop-filter:blur(10px);padding:4px 5px;border-radius:999px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .4s,transform .4s}
+#controls button{border:none;background:rgba(255,255,255,.13);color:#fff;font-size:clamp(11px,.75vw,13px);font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
 #controls button:hover{background:rgba(255,255,255,.3)}
-#controls #btnClap{background:var(--amber);font-size:clamp(14px,1.1vw,18px);padding:3px 10px}
-#counter{color:#fff;font-weight:700;font-size:clamp(13px,.9vw,15px);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
-#lessonValue{position:absolute;top:16px;left:24px;z-index:6;max-width:600px;display:flex;align-items:center;gap:12px;background:rgba(240,253,244,.95);border:3px solid #15803D;border-radius:18px;padding:8px 16px;box-shadow:0 6px 16px rgba(21,128,61,.18);font-size:20px;font-weight:700;line-height:1.45;color:#14532D;transition:opacity .4s}
-#lessonValue b{flex:none;font-family:var(--head);font-size:20px;background:#15803D;color:#fff;border-radius:12px;padding:4px 10px}
+#controls #btnClap{background:var(--amber);font-size:clamp(12px,.9vw,15px);padding:2px 8px}
+#counter{color:#fff;font-weight:700;font-size:clamp(11px,.75vw,13px);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+#lessonValue{position:absolute;bottom:8px;left:50%;translate:-50% 0;width:max-content;white-space:nowrap;z-index:6;max-width:1700px;display:flex;align-items:center;gap:12px;background:rgba(240,253,244,.95);border:3px solid #15803D;border-radius:18px;padding:5px 14px;box-shadow:0 6px 16px rgba(21,128,61,.18);font-size:20px;font-weight:700;line-height:1.45;color:#14532D;transition:opacity .4s}
+#lessonValue b{flex:none;font-family:var(--head);font-size:20px;background:#15803D;color:#fff;border-radius:12px;padding:2px 10px}
 #lessonValue[hidden]{display:none}
 .ant{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:28px;height:100%;max-width:1400px;margin:0 auto}
 .ant-c .f{border-bottom-width:12px}
@@ -585,12 +585,38 @@ body.idle #hint{opacity:0}
 .ws-end b{font-family:var(--head);font-size:52px;color:#FDE68A;text-shadow:0 5px 0 #7C2D12}
 .fc-vid [hidden]{display:none!important}
 
+/* ===== فيديو التجربة (طولي) ===== */
+.pv-open{font-size:24px;padding:6px 22px;border-radius:999px;background:var(--leaf);box-shadow:0 6px 16px rgba(21,128,61,.3)}
+.pv-figwrap{display:flex;flex-direction:column;align-self:start}
+.pv-open.big{display:block;margin:22px auto 0;font-size:36px;padding:14px 56px;box-shadow:0 8px 0 #0F5C2C,0 14px 26px rgba(21,128,61,.3)}
+#pv{position:absolute;inset:0;z-index:45;background:#120A04;display:flex;align-items:center;justify-content:center;gap:40px;animation:inFade .35s ease both}
+#pv[hidden]{display:none}
+#pv video{height:1050px;aspect-ratio:9/16;background:#000;border-radius:26px;object-fit:contain;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.pv-side{display:flex;flex-direction:column;align-items:center;gap:30px;width:300px}
+.pv-t{color:#fff;font-family:var(--head);font-size:38px;font-weight:800;text-align:center;line-height:1.4}
+.pv-x{border:0;border-radius:999px;background:#fff;color:var(--ink);font-size:30px;font-weight:800;padding:12px 34px;cursor:pointer}
+
+/* ===== إعلان الدرس ===== */
+.ann{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.ann-k{font-family:var(--head);font-size:56px;font-weight:800;color:var(--deep);background:#fff;border-radius:999px;padding:6px 44px;box-shadow:var(--shadow)}
+.ann-t{font-family:var(--head);font-size:170px;font-weight:900;margin:10px 0 0;line-height:1.3;padding-bottom:.12em;background:linear-gradient(90deg,var(--p),#B45309 55%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ann-m{display:flex;align-items:baseline;gap:18px;font-family:var(--head);font-weight:800;margin-bottom:26px}
+.ann-m span{font-size:60px;color:var(--muted)}
+.ann-m b{font-size:84px;color:var(--leaf)}
+.ann-m i{font-style:normal;font-size:44px;color:var(--muted);letter-spacing:4px}
+.ann-l{display:flex;gap:22px}
+.ann-l>div{width:150px;height:160px;border-radius:28px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.ann-l b{font-family:var(--head);font-size:84px;line-height:1}
+.ann-l span{font-size:26px;font-weight:800;margin-top:6px}
+
 /* ===== النشيد الوطني والدعاء ===== */
 .nat{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;height:100%}
 .nat.one{grid-template-columns:1fr;min-height:0}
 .nat.one.anthem,.nat.one.dua{width:min(1100px,100%);margin:0 auto}
-.nat.one.article{grid-template-columns:1fr auto;gap:34px;width:100%}
-.nat-img{height:100%;min-height:0;aspect-ratio:399/501;max-width:620px;border-radius:32px;overflow:hidden;box-shadow:0 20px 40px rgba(0,40,20,.35);border:6px solid #fff}
+.nat.one.article{grid-template-columns:1fr 1.15fr;gap:34px;width:100%;align-items:center}
+.nat-img{width:100%;min-height:0;aspect-ratio:1787/1006;align-self:center;border-radius:32px;overflow:hidden;box-shadow:0 20px 40px rgba(0,40,20,.35);border:6px solid #fff}
+.nat-eatizaz{position:absolute;top:16px;left:24px;z-index:40;pointer-events:none;height:104px;padding:9px 18px;background:linear-gradient(160deg,#00843D,#005A2B);border-radius:22px;box-shadow:0 10px 24px rgba(0,70,30,.3)}
+.nat-eatizaz img{height:100%;display:block}
 .nat-img img{width:100%;height:100%;object-fit:cover;display:block}
 .nat-art{background:linear-gradient(160deg,#00843D,#005A2B);color:#fff;border-radius:32px;padding:34px 46px;box-shadow:0 20px 40px rgba(0,70,30,.35);display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center}
 .nat-art-no{align-self:center;display:flex;align-items:center;gap:14px;background:#fff;color:#005A2B;border-radius:999px;padding:6px 30px;font-family:var(--head);font-size:38px;font-weight:800}
@@ -815,6 +841,8 @@ body.idle #hint{opacity:0}
   <div id="progress"></div>
   <div id="lessonValue" hidden><b>🌱 قيمة الدرس</b><span></span></div>
   <div id="slides"></div>
+  <div id="pv" hidden><video playsinline controls preload="none"></video><div class="pv-side"><div class="pv-t"></div><button class="pv-x" aria-label="إغلاق">✕ إغلاق</button></div></div>
+  <div class="nat-eatizaz"><img src="duaa-white.png" alt="يامال العز نردّدها.. وجنودنا تجسّدها"></div>
 </div>
 
 <nav id="controls" aria-label="التحكم في العرض">
@@ -825,7 +853,6 @@ body.idle #hint{opacity:0}
   <button id="btnFull" title="ملء الشاشة (F)">⛶</button>
   <button id="btnNotes" title="ملاحظات المعلمة (N)">📝</button>
 </nav>
-<div id="hint"><bdi><b>Space</b> = التالي</bdi> &nbsp;|&nbsp; <bdi><b dir="ltr">← →</b> للتنقل</bdi> &nbsp;|&nbsp; <bdi><b>ت</b> = تصفيق</bdi> &nbsp;|&nbsp; <bdi><b>F</b> = ملء الشاشة</bdi></div>
 <aside id="notes"></aside>
 <canvas id="fx"></canvas>
 <div id="clapLayer"></div>
@@ -872,7 +899,7 @@ const SLIDES = [
     title:'المادة <span class="hl">٣٤</span> من النظام الأساسي للحكم 🇸🇦',
     article:'الدفاع عن العقيدة الإسلامية، والمجتمع، والوطن واجبٌ على كل مواطن، ويبيّن النظام أحكام الخدمة العسكرية.',
     articleNote:'السعودية خطٌّ أحمر.. نحمي وطننا ونفخر به 💚',
-    image:'national/design.jpg',
+    image:'logo.png',
     notes:'اقرئي المادة مع الطالبات واسألي: «كيف نحمي وطننا ونحن صغار؟» (نحافظ على ممتلكاته، نطيع الأنظمة، ندعو له).' },
 
   /* 1.6) دعاء للوطن */
@@ -904,9 +931,9 @@ const SLIDES = [
     frames:[
       {i:'⚡', q:'ما العمليات السريعة التي تغيّر معالم سطح الأرض بسرعة؟', a:'<b>الزلازل</b> و<b>البراكين</b>.'},
       {i:'🏚️', q:'عرّفي الزلازل؟', a:'هي <b>حركة مفاجئة</b> للصخور المكوّنة <b>للقشرة الأرضية</b>.'},
-      {i:'⚠️', q:'لماذا تشكّل الزلازل خطرًا على المخلوقات الحية؟', a:'لأنها تُحدث <b>هزّات وصدوعًا وانهيارات</b> تتسبّب في تدمير النباتات والحيوانات والمساكن والطرقات، وموت جميع المخلوقات الحية.'},
+      {i:'⚠️', q:'لماذا تشكّل الزلازل خطرًا على المخلوقات الحية؟', a:'لأنها تُحدث <b>هزّات وصدوعًا</b> في الأرض تتسبّب في <b>موت جميع المخلوقات الحية</b>.'},
       {i:'🌋', q:'عرّفي البركان؟', a:'هو <b>فتحة في القشرة الأرضية</b> تندفع منها <b>الصهارة</b>.'},
-      {i:'🔥', q:'كيف تكوّنت اللابة؟', a:'عندما تندفع <b>الصخور المنصهرة</b> من باطن الأرض إلى أعلى سطح البركان، ويصاحبها خروج قطع الصخور والغازات والدخان والرماد؛ هذه هي <b>اللابة</b>.'},
+      {i:'🔥', q:'كيف تكوّنت اللابة؟', a:'<b>خروج قطع الصخور المنصهرة</b> والغازات والدخان والرماد.'},
       {i:'💥', q:'ما الأضرار التي تسبّبها البراكين؟', a:'<b>قتل المخلوقات الحية</b> و<b>تدمير الغطاء النباتي</b>.'}
     ],
     notes:'اضغطي على الكاميرا أو «صوّري ذكرى» لتظهر لقطة من الدرس السابق، واسألي الطالبات قبل إظهار الإجابة. يمكن الضغط على أي لقطة في الشريط للرجوع إليها.' },
@@ -925,6 +952,20 @@ const SLIDES = [
     seconds:60,
     ideas:['تتشقّق 💔','تصغر 🤏','يتغيّر لونها 🎨','تتكسّر قطعًا 🪨','تصير رملًا ⏳','تنتقل لمكان آخر 🚚'],
     notes:'اكتبي أفكار الطالبات واضغطي Enter. زر 💡 يضيف أفكارًا مقترحة. احتفظي بفكرتَي «تتكسّر» و«تنتقل» لأنهما مدخل التجوية والتعرية.' },
+
+  /* 3.5) إعلان الدرس */
+  { type:'announce', anim:'zoom',
+    kicker:'📣 درسنا اليوم هو',
+    lesson:'التجوية والتعرية',
+    method:'بمنهجية',
+    letters:[
+      {L:'S', t:'علوم', c:'#0284C7'},
+      {L:'T', t:'تقنية', c:'#7C3AED'},
+      {L:'E', t:'هندسة', c:'#C2410C'},
+      {L:'A', t:'فنون', c:'#DB2777'},
+      {L:'M', t:'رياضيات', c:'#15803D'}
+    ],
+    notes:'أعلني عنوان الدرس، واطلبي من الطالبات قراءته معكِ بصوت واحد: «درسنا اليوم هو التجوية والتعرية بمنهجية ستيم».' },
 
   /* 3) الأهداف */
   { type:'goals', anim:'fade', stage:'نواتج التعلّم', strategy:'🎯 أهداف واضحة',
@@ -1007,7 +1048,7 @@ const SLIDES = [
     notes:'اضغطي «▶ شغّلي» لتمرّ المراحل تلقائيًا، أو اضغطي أي مرحلة. اسألي قبل المرحلة الثانية: «ماذا يحدث للماء في البرد الشديد؟».' },
 
   /* 10) تجربة افتراضية 1: علبة السكر */
-  { type:'sugarlab', steam:{S:'الاصطدام يفتّت السكر كما تتفتّت الصخور (تجوية).', T:'نجرّب بعلبة افتراضية ثلاثية الأبعاد ونرجّها.', M:'نعدّ القطع ونقيس أكبر قطعة ونسجّلها في جدول.'}, anim:'zoom', stage:'تجربة افتراضية', strategy:'🧪 التعلّم بالتجربة',
+  { type:'sugarlab', video:'sugar.mov', videoBtn:'fig', steam:{S:'الاصطدام يفتّت السكر كما تتفتّت الصخور (تجوية).', T:'نجرّب بعلبة افتراضية ثلاثية الأبعاد ونرجّها.', M:'نعدّ القطع ونقيس أكبر قطعة ونسجّلها في جدول.'}, anim:'zoom', stage:'تجربة افتراضية', strategy:'🧪 التعلّم بالتجربة',
     title:'تجربة: <span class="hl">علبة مكعبات السكر</span> 🧪',
     hyp:['ستبقى كما هي','ستتفتّت إلى قطع أصغر','ستذوب وتختفي'],
     answer:1,
@@ -1015,7 +1056,7 @@ const SLIDES = [
     notes:'1) تختار الطالبات توقّعهن (الفرضية). 2) اضغطي «رُجّي 5 ثوانٍ» فتهتزّ العلبة فوق وتحت، ثم اضغطي «سجّلي» بعد كل رجّة لإضافة صف في الجدول (ربط بالرياضيات). 3) قارني عدد القطع وحجم أكبر قطعة. التجربة الحقيقية: ضعي مكعبات سكر في علبة مغلقة ورجّيها دقيقة.' },
 
   /* 10.5) تجربة افتراضية 2: الطباشير والحمض (تجوية كيميائية) */
-  { type:'chalklab', steam:{S:'الحمض يغيّر مادة الطباشير (تجوية كيميائية).', T:'تصوير متسارع، والحاسب يرسم البيانات تلقائيًا.', M:'نقرأ الرسم البياني ونحسب: كم سنتيمترًا تآكلت؟'}, anim:'zoom', stage:'تجربة افتراضية', strategy:'🔬 S علوم + 💻 T تقنية + 📏 M رياضيات',
+  { type:'chalklab', video:'fingar.mov', videoBtn:'fig', steam:{S:'الحمض يغيّر مادة الطباشير (تجوية كيميائية).', T:'تصوير متسارع، والحاسب يرسم البيانات تلقائيًا.', M:'نقرأ الرسم البياني ونحسب: كم سنتيمترًا تآكلت؟'}, anim:'zoom', stage:'تجربة افتراضية', strategy:'🔬 S علوم + 💻 T تقنية + 📏 M رياضيات',
     title:'تجربة: <span class="hl">الطباشير في الخل</span> (تجوية كيميائية) 🧪',
     /* rate: كم سنتيمترًا تفقد الطباشير في الساعة (محاكاة تقريبية) */
     cups:[
@@ -1064,7 +1105,7 @@ const SLIDES = [
     notes:'التعريف ونصّ البطاقات من الكتاب ص 147 («فالترسيب عملية تجميع لفتات الصخور في أماكن مختلفة»). اكشفي الفراغين، ثم اضغطي الصورتين. اسألي: «ما العملية التي تحدث قبل الترسيب؟» (التعرية). الصورتان من الكتاب.' },
 
   /* 12.6) نشاط الكتاب: ترسيب المواد (تجربة افتراضية) */
-  { type:'settle', steam:{S:'نكتشف أن المواد الأثقل تترسّب أولًا.', T:'نموذج رقمي لنشاط الكتاب نرجّه ونراقبه.', A:'نرسم الطبقات قبل الرجّ وبعده بألوانها.', M:'نقارن ترتيب الطبقات وسُمكها.'}, anim:'zoom', stage:'نشاط الكتاب: تجربة افتراضية', strategy:'🔬 أعمل نموذجًا',
+  { type:'settle', video:'trseep.mp4', videoBtn:'fig', steam:{S:'نكتشف أن المواد الأثقل تترسّب أولًا.', T:'نموذج رقمي لنشاط الكتاب نرجّه ونراقبه.', A:'نرسم الطبقات قبل الرجّ وبعده بألوانها.', M:'نقارن ترتيب الطبقات وسُمكها.'}, anim:'zoom', stage:'نشاط الكتاب: تجربة افتراضية', strategy:'🔬 أعمل نموذجًا',
     title:'نشاط: <span class="hl">ترسيب المواد</span> 🫙',
     steps:[
       '<b>أعمل نموذجًا.</b> أضع كوبًا من كلٍّ من الرمل والطين والحصى في وعاء، وأملأ الوعاء بالماء ثم أغلقه جيدًا.',
@@ -1090,13 +1131,9 @@ const SLIDES = [
     ],
     items:[
       {b:0, t:'جذور شجرة تشقّ صخرة كبيرة.'},
-      {b:0, t:'الماء يتجمّد في شقّ الصخرة فيكسرها.'},
       {b:1, t:'سيل يجرف التربة إلى الوادي.'},
-      {b:1, t:'الرياح تنقل الرمال وتكوّن الكثبان.'},
-      {b:0, t:'صخرة تتشقّق من حرّ النهار وبرد الليل.'},
-      {b:1, t:'صخور تنزلق من أعلى الجبل إلى أسفله.'},
-      {b:0, t:'تمثال قديم يتغيّر لونه ويضعف من المطر.'},
-      {b:1, t:'نهر جليدي يدفع الصخور وينقلها.'}
+      {b:0, t:'الماء يتجمّد في شقّ الصخرة فيكسرها.'},
+      {b:1, t:'الرياح تنقل الرمال وتكوّن الكثبان.'}
     ],
     task:'🧩 اقرئي العبارة.. ثم اضغطي على الصندوق المناسب: هل الصخر <b>تفتّت</b> أم <b>انتقل</b>؟',
     notes:'السؤال السحري لكل عبارة: «هل تحرّك الفتات من مكانه؟» إن تحرّك فهي تعرية.' },
@@ -1156,22 +1193,15 @@ const SLIDES = [
     hud:[62,40], go:[2105,1240,2500,1395], chest:[2270,50,2500,290], chestFeet:[2210,335], chestVia:[[2050,430]], startFeet:[330,1330],
     stations:[
       { name:'بوابة الكلمات', spot:[450,660,940,1270], feet:[1060,1330], qs:[
-        {q:'التجوية هي:', o:['تفتيت الصخور إلى قطع صغيرة','نقل الصخور إلى مكان آخر','تجميع الفتات في مكان جديد'], a:0},
-        {q:'كلمة «التجوية» مأخوذة من كلمة:', o:['الجوّ','الجَوْلة','الجواب'], a:0} ] },
+        {q:'التجوية هي:', o:['تفتيت الصخور إلى قطع صغيرة','نقل الصخور إلى مكان آخر','تجميع الفتات في مكان جديد'], a:0} ] },
       { name:'لافتة الشاطئ', spot:[1335,615,1510,800], feet:[1300,840], via:[[1200,1310],[1290,1060]], qs:[
-        {q:'ماذا يحدث للماء عندما يتجمّد في شقّ الصخرة؟', o:['يتمدّد ويوسّع الشقّ','ينكمش ويختفي','يصير رملًا'], a:0},
-        {q:'جذور النباتات حين تشقّ الصخور تُسبّب:', o:['ترسيبًا','تجوية','تعرية'], a:1} ] },
+        {q:'ماذا يحدث للماء عندما يتجمّد في شقّ الصخرة؟', o:['يتمدّد ويوسّع الشقّ','ينكمش ويختفي','يصير رملًا'], a:0} ] },
       { name:'جسر النهر', spot:[2005,550,2190,690], feet:[2100,705], via:[[1480,1010],[1750,845],[1930,820]], qs:[
-        {q:'أيّ مما يلي من عوامل التعرية؟', o:['المياه الجارية','الشمس','القمر'], a:0},
-        {q:'ما أفضل طريقة لحماية التربة من الانجراف؟', o:['قطع الأشجار','زراعة النباتات','زيادة ميل التلّ'], a:1} ] },
+        {q:'أيّ مما يلي من عوامل التعرية؟', o:['المياه الجارية','الشمس','القمر'], a:0} ] },
       { name:'كهف الصخور', spot:[2190,510,2350,600], feet:[2250,665], qs:[
-        {q:'في تجربة الطباشير، أين تآكلت الطباشير أكثر؟', o:['في الماء','في الخل','لم تتآكل أبدًا'], a:1},
-        {q:'في نشاط ترسيب المواد، ماذا ترسّب أولًا في قاع الوعاء؟', o:['الطين','الحصى','الرمل'], a:1},
-        {q:'ماذا حدث لمكعبات السكر بعد الرجّ؟', o:['كبرت','تفتّتت إلى قطع أصغر','ذابت واختفت'], a:1} ] },
+        {q:'في تجربة الطباشير، أين تآكلت الطباشير أكثر؟', o:['في الماء','في الخل','لم تتآكل أبدًا'], a:1} ] },
       { name:'غابة النخيل', spot:[1790,325,1940,440], feet:[1870,475], via:[[2200,500],[2000,450]], qs:[
-        {q:'الفرق بين التجوية والتعرية:', o:['التجوية نقل والتعرية تفتيت','التجوية تفتيت والتعرية نقل','لا فرق بينهما'], a:1},
-        {q:'الكثبان الرملية في الصحراء تكوّنت بعملية:', o:['الترسيب بفعل الرياح','التجوية بفعل النباتات','تجمّد الماء'], a:0},
-        {q:'عملية تجميع فتات الصخور في أماكن مختلفة تُسمّى:', o:['الترسيب','التجوية','التعرية'], a:0} ] }
+        {q:'الفرق بين التجوية والتعرية:', o:['التجوية نقل والتعرية تفتيت','التجوية تفتيت والتعرية نقل','لا فرق بينهما'], a:1} ] }
     ],
     notes:'التقويم الختامي على شكل لعبة. في شاشة البداية: «ابدأ المغامرة» يبدأ اللعب، «طريقة اللعب» أو الخريطة تشرح القواعد، «الأصوات» يشغّل/يوقف كل الأصوات، وزر الموسيقى 🎵 للموسيقى فقط، واضغطي الببغاء ليتكلّم. على الخريطة: اضغطي اللافتة المضيئة أو «انطلق!». كل إجابة صحيحة تعطي عملات، و3 إجابات متتالية تعطي مكافأة. الببغاء يحذف خيارًا خاطئًا مرة في كل مرحلة. بعد المرحلة الخامسة اضغطي صندوق الكنز. اقتراح: تتناوب المجموعات على الإجابة.' },
 
@@ -1932,6 +1962,15 @@ const T={
       $('.rst',el).onclick=start;start();}
   },
 
+  announce:{
+    html:s=>`${head(s)}<div class="s-body"><div class="ann">
+      <div class="ann-k st" style="--d:1">${s.kicker}</div>
+      <h1 class="ann-t st" style="--d:2">${s.lesson}</h1>
+      <div class="ann-m st" style="--d:3"><span>${s.method}</span><b>ستيم</b><i dir="ltr">STEAM</i></div>
+      <div class="ann-l" dir="ltr">${s.letters.map((l,i)=>`<div class="st" style="--c:${l.c};--d:${i+4}"><b>${l.L}</b><span>${l.t}</span></div>`).join('')}</div>
+    </div></div>`
+  },
+
   steam:{
     html:s=>`${head(s)}<div class="s-body"><div class="steam">${s.letters.map(l=>l.a?`<div class="sl peek st" style="--c:${l.c}"><div class="L">${l.L}</div><h3>${l.t}</h3><div class="ic">${l.i}</div><div class="peek-q">👆 ${s.auto?'ماذا سنفعل؟':'كيف في درسنا؟'}</div><div class="peek-a">${l.a}</div></div>`:`<div class="sl off st" style="--c:${l.c}"><div class="L">${l.L}</div><h3>${l.t}</h3><div class="ic">${l.i}</div><div class="peek-q">لا نستخدمه في هذا النشاط</div></div>`).join('')}</div>
       <div class="edp st"><div class="lbl">🏗️ خطوات التصميم الهندسي:</div>${s.edp.map((x,i)=>`${i?'<div class="ar">⬅</div>':''}<div>${['❓','💭','📝','🔧','✨'][i]} ${x}</div>`).join('')}</div></div>`
@@ -2163,7 +2202,7 @@ const T={
       const place=p=>{girl.style.transition='none';Object.assign(girl.style,pct(p[0],p[1]));pos=p;girl.offsetWidth;};
       /* الأسئلة */
       const showQ=()=>{const st=s.stations[cur],q=st.qs[qi];first=true;
-        $('.qh',R).textContent=`المرحلة ${cur+1}: ${st.name} — سؤال ${qi+1} من ${st.qs.length}`;$('.tr-qt',R).textContent=q.q;
+        $('.qh',R).textContent=`المرحلة ${cur+1}: ${st.name}${st.qs.length>1?` — سؤال ${qi+1} من ${st.qs.length}`:''}`;$('.tr-qt',R).textContent=q.q;
         $('.tr-opts',R).innerHTML=shuffle(q.o.map((t,k)=>({t,k}))).map(o=>`<button class="tr-opt" data-k="${o.k}">${o.t}</button>`).join('');
         fb.innerHTML='';qg.src='treasure/girl-think.png';$('.tr-hint',R).disabled=hintUsed;hud();
         $$('.tr-opt',R).forEach(b=>b.onclick=()=>{if($('.tr-opt.ok',R)||b.classList.contains('no'))return;attempts++;
@@ -2246,6 +2285,11 @@ const AUTO_STEAM_SLIDES=false; /* اجعليها true لإرجاع شرائح «
       notes:'اقرئي مع الطالبات الحروف المضيئة: ماذا سنستخدم من العلوم والتقنية والهندسة والفنون والرياضيات في النشاط القادم. الحروف الرمادية لا نستخدمها في هذا النشاط.'});}})();
 
 /* ===== التنقّل ===== */
+const PV={el:null,
+  open(src,title){const w=this.el||(this.el=$('#pv'));const v=$('video',w);$('.pv-t',w).innerHTML=title||'🎬 شاهدي التجربة';
+    w.hidden=false;v.src=src;v.currentTime=0;v.play().catch(()=>{});$('.pv-x',w).onclick=()=>this.close();},
+  close(){const w=this.el;if(!w||w.hidden)return;const v=$('video',w);v.pause();v.removeAttribute('src');v.load();w.hidden=true;},
+  get on(){return !!this.el&&!this.el.hidden;}};
 const Deck={els:[],ctx:[],cur:-1,
   build(){const root=$('#slides');
     SLIDES.forEach(s=>{const t=T[s.type]||{html:()=>`<h2 class="s-title">⚠️ نوع غير معروف: ${s.type}</h2>`};
@@ -2254,16 +2298,18 @@ const Deck={els:[],ctx:[],cur:-1,
       try{el.innerHTML=t.html(s);}catch(e){el.innerHTML=`<h2 class="s-title">⚠️ تعذّر عرض الشريحة</h2>`;console.error(e);}
       $$('.st',el).forEach((x,k)=>x.style.setProperty('--d',k));root.appendChild(el);
       $$('.peek',el).forEach(p=>{p.tabIndex=0;const f=()=>{p.classList.toggle('open');Sound.pop();};p.addEventListener('click',f);p.addEventListener('keydown',e=>{if(e.key==='Enter')f();});});
+      if(s.video){let fig=s.videoBtn==='fig'&&$('.lab-fig',el);if(fig){const w=document.createElement('div');w.className='pv-figwrap';fig.replaceWith(w);w.appendChild(fig);fig=w;}const h=fig||$('.s-head',el);if(h){const b=document.createElement('button');b.className='btn pv-open'+(fig?' big':'');b.innerHTML='🎬 شاهدي التجربة';
+        b.onclick=()=>PV.open(s.video,s.videoTitle||(s.title?`🎬 ${s.title}`:''));h.appendChild(b);}}
       try{t.init&&t.init(el,s,ctx);}catch(e){console.error(e);}
       this.els.push(el);this.ctx.push(ctx);});
     const start=parseInt(location.hash.slice(1),10);this.go(isNaN(start)?0:start-1);},
   go(n){n=Math.max(0,Math.min(this.els.length-1,n));if(n===this.cur)return;
-    const fwd=n>this.cur,old=this.els[this.cur],nu=this.els[n];
+    PV.close();const fwd=n>this.cur,old=this.els[this.cur],nu=this.els[n];
     if(old){this.ctx[this.cur].onLeave.forEach(f=>f());old.classList.remove('active','enter-fade','enter-zoom','enter-slide','fwd','back');old.classList.add('leaving');setTimeout(()=>old.classList.remove('leaving'),460);}
     if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
     nu.classList.remove('leaving');nu.classList.add('active','enter-'+nu.dataset.anim,fwd?'fwd':'back');this.cur=n;
     $('#counter').textContent=`${n+1} / ${this.els.length}`;$('#progress').style.width=((n+1)/this.els.length*100)+'%';
-    const lv=$('#lessonValue');if(LESSON.value){$('span',lv).textContent=LESSON.value;lv.hidden=SLIDES[n].type==='treasure';}
+    const lv=$('#lessonValue');if(LESSON.value){$('span',lv).textContent=LESSON.value;lv.hidden=['treasure','ksa'].includes(SLIDES[n].type);}
     try{history.replaceState(null,'','#'+(n+1));}catch(e){}
     $('#btnPrev').disabled=n===0;$('#btnNext').disabled=n===this.els.length-1;
     const s=SLIDES[n];$('#notes').innerHTML=`<h4>📝 ملاحظات للمعلمة — الشريحة ${n+1}</h4>${s.notes||'لا توجد ملاحظات لهذه الشريحة.'}`;},
@@ -2276,6 +2322,7 @@ addEventListener('resize',fit);fit();
 document.addEventListener('keydown',e=>{
   if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=='range'){if(e.key==='Escape')e.target.blur();return;}
   if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(PV.on&&(k==='Escape'||k===' ')){e.preventDefault();if(k==='Escape')PV.close();else{const v=$('#pv video');v.paused?v.play():v.pause();}return;}
   if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();Deck.next();}
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();Deck.prev();}
   else if(k==='Home'){e.preventDefault();Deck.go(0);}
