@@ -596,6 +596,17 @@ body.idle #hint{opacity:0}
 .pv-t{color:#fff;font-family:var(--head);font-size:38px;font-weight:800;text-align:center;line-height:1.4}
 .pv-x{border:0;border-radius:999px;background:#fff;color:var(--ink);font-size:30px;font-weight:800;padding:12px 34px;cursor:pointer}
 
+/* ===== شكر الحضور ===== */
+.thx{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.thx-ic{font-size:90px;line-height:1}
+.thx-t{font-family:var(--head);font-size:140px;font-weight:900;margin:0;line-height:1.3;padding-bottom:.1em;background:linear-gradient(90deg,var(--p),#B45309 55%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.thx-f{font-family:var(--head);font-size:52px;font-weight:800;color:var(--leaf);background:#fff;border-radius:999px;padding:8px 46px;box-shadow:var(--shadow);margin-bottom:40px}
+.thx-p{display:flex;gap:30px}
+.thx-p>div{width:460px;white-space:nowrap;background:#fff;border-radius:30px;padding:24px 20px 28px;box-shadow:var(--shadow);border-top:10px solid var(--leaf);display:flex;flex-direction:column;align-items:center;gap:6px}
+.thx-p .i{font-size:60px;line-height:1.1}
+.thx-p span{font-size:30px;font-weight:700;color:var(--muted)}
+.thx-p b{font-family:var(--head);font-size:42px;font-weight:800;color:var(--deep)}
+
 /* ===== إعلان الدرس ===== */
 .ann{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 .ann-k{font-family:var(--head);font-size:56px;font-weight:800;color:var(--deep);background:#fff;border-radius:999px;padding:6px 44px;box-shadow:var(--shadow)}
@@ -1241,7 +1252,18 @@ const SLIDES = [
     ],
     verse:'﴿وَإِنَّ مِنَ الْحِجَارَةِ لَمَا يَتَفَجَّرُ مِنْهُ الْأَنْهَارُ ۚ وَإِنَّ مِنْهَا لَمَا يَشَّقَّقُ فَيَخْرُجُ مِنْهُ الْمَاءُ﴾', ref:'البقرة: 74',
     motto:'الصخر يتغيّر ببطء.. وأنتِ تكبرين بالعلم كل يوم!',
-    thanks:'شكرًا لكنّ يا عالمات المستقبل 🧡' }
+    thanks:'شكرًا لكنّ يا عالمات المستقبل 🧡' },
+
+  /* الشريحة الأخيرة: شكر الحضور */
+  { type:'thanksall', anim:'zoom',
+    title:'شكرًا للحضور الكرام',
+    from:'من مدرسة ابتدائية ضيعة العزيين',
+    people:[
+      {i:'👩‍🏫', r:'المعلمة', n:'فاطمة مطري'},
+      {i:'👩‍💼', r:'وكيلة المدرسة', n:'فاطمة عقيلي'},
+      {i:'🏫', r:'مديرة المدرسة', n:'عهود سالم بافياض'}
+    ],
+    notes:'شريحة الختام: اشكري الحضور.' }
 ];
 
 /* ==========================================================================
@@ -1960,6 +1982,15 @@ const T={
         if(+b.dataset.b===it.b){$('.bl',b).insertAdjacentHTML('beforeend',`<div>${it.t}</div>`);if(first)score++;Sound.pop();msg.innerHTML='✅ صحيح!';i++;first=true;show();}
         else{first=false;card.classList.add('shake');setTimeout(()=>card.classList.remove('shake'),500);Sound.wrong();msg.innerHTML='🤔 فكّري: هل <b>تحرّك</b> الفتات من مكانه؟';}});
       $('.rst',el).onclick=start;start();}
+  },
+
+  thanksall:{
+    html:s=>`<div class="s-body"><div class="thx">
+      <div class="thx-ic st">💐</div>
+      <h1 class="thx-t st">${s.title}</h1>
+      <div class="thx-f st">🏫 ${s.from}</div>
+      <div class="thx-p">${s.people.map(p=>`<div class="st"><div class="i">${p.i}</div><span>${p.r}</span><b>${p.n}</b></div>`).join('')}</div>
+    </div></div>`
   },
 
   announce:{
