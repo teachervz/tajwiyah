@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قيّمي الدرس • التجوية والتعرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#C2410C; --sky:#0284C7; --ink:#3B1F0E; --muted:#8A6650;
+  --shadow:0 0 0 1px rgba(124,45,18,.10), 0 14px 30px rgba(124,45,18,.13);
+  --font:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
+  --head:'Alexandria','IBM Plex Sans Arabic','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;font-family:var(--font);color:var(--ink);
+  background:radial-gradient(circle at 15% 15%,#E0F2FE 0,transparent 40%),radial-gradient(circle at 85% 10%,#FED7AA 0,transparent 40%),linear-gradient(180deg,#FFF7ED,#FDE7CF);
+  display:flex;align-items:center;justify-content:center;padding:4vh 4vw;overflow-x:hidden}
+.rate{display:flex;align-items:center;justify-content:center;gap:clamp(30px,6vw,100px);flex-wrap:wrap}
+.side{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,30px);max-width:min(820px,100%);min-width:0;text-align:center}
+.bubble{position:relative;background:#fff;border-radius:36px;padding:clamp(18px,2.5vw,30px) clamp(22px,3.5vw,44px);font-size:clamp(20px,2.4vw,38px);font-weight:700;line-height:1.7;box-shadow:var(--shadow);border:4px solid #BAE6FD;animation:pop .6s .2s both}
+.bubble::after{content:'';position:absolute;right:-30px;top:50px;border-style:solid;border-color:transparent transparent transparent #fff;border-width:16px 0 16px 30px}
+h1{font-family:var(--head);font-size:clamp(46px,7vw,110px);font-weight:900;margin:0;line-height:1.3;background:linear-gradient(90deg,var(--p),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .6s .4s both}
+.go{font-family:var(--head);font-size:clamp(28px,3.6vw,56px);font-weight:800;border:0;cursor:pointer;color:#fff;padding:.4em 1.4em;border-radius:999px;background:linear-gradient(135deg,#F59E0B,#EA580C);box-shadow:0 12px 0 #9A3412,0 24px 40px rgba(234,88,12,.35);animation:pulse 1.8s 1s ease-in-out infinite;text-decoration:none;display:inline-block}
+.go:active{transform:translateY(8px);box-shadow:0 4px 0 #9A3412}
+.note{font-size:clamp(16px,1.6vw,24px);color:var(--muted);font-weight:500}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+/* 🤖 الروبوت */
+.bot{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;animation:float 3s ease-in-out infinite}
+.bot.hop{animation:hop .6s ease}
+.bot-wrap{transform:scale(var(--k,1));transform-origin:center}
+@keyframes float{50%{transform:translateY(-18px)}}
+@keyframes hop{30%{transform:translateY(-60px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.ant{width:8px;height:60px;background:#64748B;position:relative;border-radius:4px}
+.ant i{position:absolute;top:-22px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#EF4444;box-shadow:0 0 24px #F87171;animation:bulb 1.2s infinite}
+@keyframes bulb{50%{background:#FCA5A5;box-shadow:0 0 6px #F87171}}
+.head{position:relative;width:300px;height:220px;border-radius:70px;background:linear-gradient(160deg,#E0F2FE,#7DD3FC);border:8px solid #0369A1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.eyes{display:flex;gap:70px}
+.eyes i{width:52px;height:62px;border-radius:50%;background:#0C4A6E;position:relative;animation:blink 4s infinite}
+.eyes i::after{content:'';position:absolute;top:12px;left:12px;width:16px;height:16px;border-radius:50%;background:#fff}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mouth{width:110px;height:50px;border:8px solid #0C4A6E;border-top:none;border-radius:0 0 60px 60px;transition:height .2s}
+.bot.talk .mouth{height:70px;border-radius:0 0 70px 70px}
+.cheek{position:absolute;top:120px;width:40px;height:22px;border-radius:50%;background:#FDA4AF;opacity:.8}
+.cheek.l{left:30px}.cheek.r{right:30px}
+.neck{width:70px;height:24px;background:#64748B}
+.body{position:relative;width:260px;height:210px;border-radius:50px;background:linear-gradient(160deg,#BAE6FD,#38BDF8);border:8px solid #0369A1;display:flex;align-items:center;justify-content:center}
+.screen{background:#0C4A6E;color:#FCD34D;border-radius:22px;padding:18px 14px;font-size:30px;letter-spacing:-2px}
+.arm{position:absolute;top:20px;width:34px;height:150px;border-radius:20px;background:#38BDF8;border:7px solid #0369A1;transform-origin:top center}
+.arm.l{left:-46px;transform:rotate(14deg)}
+.arm.r{right:-46px;animation:wave 1.2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-115deg)}}
+
+@media (max-width:900px){
+  .rate{flex-direction:column;flex-wrap:nowrap;gap:24px;width:100%}
+  .bubble::after{right:50%;top:-28px;margin-right:-16px;border-width:0 16px 30px 16px;border-color:transparent transparent #fff transparent}
+  .bot-wrap{zoom:.55;margin-top:20px}
+}
+</style>
+</head>
+<body>
+<main class="rate">
+  <div class="bot-wrap"><div class="bot" title="اضغطي عليّ">
+    <div class="ant"><i></i></div>
+    <div class="head"><div class="eyes"><i></i><i></i></div><div class="mouth"></div><b class="cheek l"></b><b class="cheek r"></b></div>
+    <div class="neck"></div>
+    <div class="body"><div class="arm l"></div><div class="screen">⭐⭐⭐⭐⭐</div><div class="arm r"></div></div>
+  </div></div>
+  <div class="side">
+    <div class="bubble">أهلًا! أنا روبوت الدرس 🤖<br>ساعديني أطوّر درس «التجوية والتعرية» برأيكِ.. يأخذ دقيقتين فقط ⏱️</div>
+    <h1>رأيكِ يهمّنا</h1>
+    <a class="go" id="go" href="#" target="_blank" rel="noopener">⭐ قيّمي الدرس</a>
+    <div class="note" id="note">شكرًا لحضوركِ ومشاركتكِ 🧡</div>
+  </div>
+</main>
+
+<script>
+/* ======= ضعي رابط استبيان Microsoft Forms بين العلامتين ======= */
+const FORMS_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=63amB9ouB0OwpxhE7cWhWAeWSh9aKb5Jnd1NdxiRTkhUODc2Q0laNUdBNTNZTTRKQ0czQUdZU0RYTy4u';
+/* ============================================================= */
+
+const go=document.getElementById('go'),bot=document.querySelector('.bot'),note=document.getElementById('note');
+let ac;
+function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;[660,880,990].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.08,t+i*.09+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.08);o.connect(g).connect(ac.destination);o.start(t+i*.09);o.stop(t+i*.09+.1);});}catch(e){}}
+bot.onclick=()=>{beep();bot.classList.remove('hop');void bot.offsetWidth;bot.classList.add('hop','talk');setTimeout(()=>bot.classList.remove('talk'),600);};
+if(FORMS_URL) go.href=FORMS_URL;
+go.onclick=e=>{beep();if(!FORMS_URL){e.preventDefault();note.textContent='⚠️ لم يُضَف رابط الاستبيان بعد';}};
+</script>
+</body>
+</html>
