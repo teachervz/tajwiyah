@@ -22,10 +22,15 @@ html{margin:0;min-height:100%;background:#FDE7CF}
 body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);color:var(--ink);overflow-x:hidden;
   background:radial-gradient(circle at 15% 12%,#E0F2FE 0,transparent 42%),radial-gradient(circle at 88% 8%,#FED7AA 0,transparent 40%),linear-gradient(180deg,#FFF7ED,#FDE7CF);
   padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
-  display:flex;align-items:stretch;justify-content:center}
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+
+/* شريط الشعارات: اعتزاز يمين • وزارة التعليم وسط • يامال العز يسار */
+.logos{width:100%;max-width:520px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;justify-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,.85);border-radius:18px;box-shadow:0 0 0 1px rgba(124,45,18,.08),0 6px 16px rgba(124,45,18,.08)}
+.logos img{display:block;max-width:100%;object-fit:contain}
+.logos .lr{height:26px}.logos .lc{height:48px}.logos .ll{height:52px}
 
 /* التخطيط للجوال أولًا: الروبوت فوق، ثم الرسالة، ثم الزر.. موزّعة على ارتفاع الشاشة */
-.rate{width:100%;max-width:520px;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;text-align:center}
+.rate{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;text-align:center}
 .side{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 .bubble{max-width:100%}
 .bot-wrap{width:calc(380px * var(--k));height:calc(560px * var(--k));position:relative;flex:none}
@@ -85,6 +90,7 @@ h1{font-family:var(--head);font-size:clamp(38px,11vw,64px);font-weight:900;margi
 /* 💻 الشاشات الكبيرة: الروبوت بجانب الرسالة */
 @media (min-width:900px){
   :root{--k:.85}
+  .logos{max-width:900px;padding:10px 30px}.logos .lr{height:40px}.logos .lc{height:72px}.logos .ll{height:78px}
   .rate{max-width:1200px;flex-direction:row;justify-content:center;gap:clamp(40px,6vw,100px)}
   .side{display:flex;flex-direction:column;align-items:center;gap:22px;max-width:640px}
   .bubble{font-size:clamp(22px,2vw,32px);padding:24px 34px;border-radius:36px}
@@ -102,6 +108,11 @@ h1{font-family:var(--head);font-size:clamp(38px,11vw,64px);font-weight:900;margi
   <p>عندي رسالة صغيرة لكِ 🧡</p>
   <div class="tap">👆 المسي الشاشة للبدء</div>
 </div>
+<header class="logos">
+  <img class="lr" src="logo-eatizaz-dark.png" alt="اعتزاز">
+  <img class="lc" src="logo-moe-dark.png" alt="وزارة التعليم">
+  <img class="ll" src="yamal-dark.png" alt="يامال العز">
+</header>
 <main class="rate">
   <div class="bot-wrap"><div class="bot-scale"><div class="bot" title="اضغطي عليّ لتسمعي رسالتي">
     <div class="ant"><i></i></div>
